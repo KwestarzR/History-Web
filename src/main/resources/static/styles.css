@@ -1,0 +1,28 @@
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh; /* Full viewport height */
+    display: flex;
+    justify-content: center; /* Center content horizontally */
+    background-color: white; /* Ensure the main background is white */
+}
+
+.wrapper {
+    display: flex;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+}
+
+.blue-stripe {
+    background-color: blue;
+    width: 10%; /* 10% width for blue stripes */
+}
+
+.content {
+    background-color: white;
+    text-align: center; /* Center text */
+    width: 80%; /* 80% width for the content */
+    padding: 2%; /* 2% padding */
+    border: 1px solid #ccc; /* Light border */
+    border-radius: 10px; /* Rounded corners */
+}

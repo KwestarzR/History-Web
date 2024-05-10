@@ -8,7 +8,6 @@ public class HistoryWebApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(HistoryWebApplication.class, args);
-		HelloWorld.greet();
 	}
 
 }
