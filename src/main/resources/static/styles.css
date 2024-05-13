@@ -18,6 +18,8 @@ body {
     width: 10%; /* 10% width for blue stripes */
 }
 
+
+
 .content {
     background-color: white;
     text-align: center; /* Center text */
@@ -25,4 +27,16 @@ body {
     padding: 2%; /* 2% padding */
     border: 1px solid #ccc; /* Light border */
     border-radius: 10px; /* Rounded corners */
+}
+
+@media only screen and (max-width: 768px) {
+    /* Hide the blue strips for small screens */
+    .blue-stripe {
+        display: none;
+    }
+
+    /* Adjust the width of the content for small screens */
+    .content {
+        width: 100%;
+    }
 }
