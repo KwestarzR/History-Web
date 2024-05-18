@@ -23,6 +23,16 @@ body {
     width: 100%;
     border: 1px solid black;
 }
+
+#map-info {
+    margin-top: 10px;
+}
+
+.info-box {
+    display: inline-block;
+    margin-right: 5px;
+}
+
 @media only screen and (max-width: 768px) {
     .content {
         width: 100%;
