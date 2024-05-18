@@ -28,11 +28,7 @@ function putMarkersOnMap(locations) {
             title: location.title
         });
 
-        // google.maps.event.addEventListener(marker, 'click', function() {
-        //     markerClickHandler(marker, location);
-        // })
-
-        google.maps.event.addListener(marker, 'click', function() {
+        marker('click', function() {
             markerClickHandler(marker, location);
         });
 
