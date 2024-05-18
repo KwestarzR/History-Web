@@ -1,20 +1,17 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html xmlns:th="http://www.thymeleaf.org" lang="pl" >
 <head>
-    <title>History Map</title>
-    <script th:src="'https://maps.googleapis.com/maps/api/js?key=' + ${apiKey}"></script>
-    <script>
-        function initMap() {
-            var mapOptions = {
-                center: { lat: 52.4064, lng: 16.9252 },
-                zoom: 13
-            };
-            var map = new google.maps.Map(document.getElementById('map'), mapOptions);
-        }
-    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History Web Application - Mapa</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/styles.css}">
+    <script th:src="'https://maps.googleapis.com/maps/api/js?key=' + ${apiKey}" async defer></script>
+    <script th:src="@{/js/map.js}"></script>
 </head>
 <body onload="initMap()">
-<h1>My Google Map</h1>
-<div id="map" style="height: 500px; width: 100%;"></div>
+<div class="content">
+    <h1>Mapa Zabytków</h1>
+    <div id="map" style="height: 500px; width: 100%;"></div>
+</div>
 </body>
 </html>
