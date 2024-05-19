@@ -1,0 +1,16 @@
+services:
+  postgres:
+    container_name: history-web-application
+    image: postgres:latest
+    restart: always
+    environment:
+      POSTGRES_DB: hwa
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: q1w2e3r4
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

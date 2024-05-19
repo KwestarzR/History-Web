@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.8.xsd">
+
+    <changeSet id="add_test_location" author="kwestarzR">
+        <insert tableName="LOCATIONS">
+            <column name="id_url" value="zamek"/>
+            <column name="title" value="Zamek Królewski"/>
+            <column name="latitude" value="52.409538"/>
+            <column name="longitude" value="16.931992"/>
+            <column name="short_description" value="null" />
+            <column name="full_description" value="null" />
+            <column name="profile_image" value="null" />
+            <column name="image_gallery" value="null" />
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
