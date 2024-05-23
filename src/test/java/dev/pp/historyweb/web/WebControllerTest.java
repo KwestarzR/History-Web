@@ -1,6 +1,5 @@
-package dev.pp.historyweb.map;
+package dev.pp.historyweb.web;
 
-import dev.pp.historyweb.web.WebController;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
