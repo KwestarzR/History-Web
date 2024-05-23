@@ -31,6 +31,7 @@ body {
 #map-info table {
     border-collapse: collapse;
     width: 100%;
+    table-layout: fixed; /* Ensure table layout is fixed */
 }
 
 #map-info td {
@@ -38,9 +39,12 @@ body {
     border: 1px solid #ccc;
 }
 
-#map-info input[type="text"] {
-    width: 100%;
-    padding: 4px;
+#map-info .label-column {
+    width: 25%; /* 1 part */
+}
+
+#map-info .value-column {
+    width: 75%; /* 3 parts */
 }
 
 

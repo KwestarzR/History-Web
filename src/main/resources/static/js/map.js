@@ -139,7 +139,7 @@ function markerClickHandler(marker, location) {
 }
 
 function printTable(title, lat, lng) {
-    document.getElementById('title').textContent = title;
-    document.getElementById('lat').textContent = lat
-    document.getElementById('lng').textContent = lng;
+    document.getElementById('title').value = title;
+    document.getElementById('lat').value = lat
+    document.getElementById('lng').value = lng;
 }
