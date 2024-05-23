@@ -158,7 +158,7 @@ function mapClickerHandler(event) {
 }
 
 
-function putSaveMarkerFromTextbox(rawValue) {
+function putSaveMarkerFromTextbox() {
     let lat = parseFloat(document.getElementById('lat').value);
     let lng = parseFloat(document.getElementById('lng').value);
     if (isNaN(lat) || isNaN(lng)) {

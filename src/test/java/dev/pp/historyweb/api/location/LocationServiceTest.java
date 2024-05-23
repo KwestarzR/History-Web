@@ -35,8 +35,8 @@ public class LocationServiceTest {
 
         verify(locationRepository, times(1)).save(any(Location.class));
         assertNotNull(savedLocation);
-        assertTrue("test-location".equals(savedLocation.getIdUrl()));
-        assertTrue("Test Location".equals(savedLocation.getTitle()));
+        assertEquals("test-location", savedLocation.getIdUrl());
+        assertEquals("Test Location", savedLocation.getTitle());
         assertEquals(1.0, savedLocation.getLatitude(), 0.001);
         assertEquals(2.0, savedLocation.getLongitude(), 0.001);
     }
