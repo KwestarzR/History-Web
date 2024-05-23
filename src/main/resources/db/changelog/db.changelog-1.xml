@@ -1,44 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<databaseChangeLog
-        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
-        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.8.xsd">
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
 
-    <changeSet id="createTable_LOCATIONS" author="kwestarzR">
-        <createTable tableName="LOCATIONS">
-            <!-- id-url column as primary key (with unique constraint) -->
-            <column name="id_url" type="VARCHAR(255)">
-                <constraints primaryKey="true" unique="true" nullable="false"/>
+    <changeSet id="create-table-TEST" author="test">
+        <createTable tableName="TEST">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
             </column>
-
-            <column name="title" type="VARCHAR(255)">
+            <column name="title" type="varchar(255)">
                 <constraints nullable="false"/>
             </column>
-
-            <column name="latitude" type="DOUBLE">
+            <column name="param_test" type="double">
                 <constraints nullable="false"/>
-            </column>
-
-            <column name="longitude" type="DOUBLE">
-                <constraints nullable="false"/>
-            </column>
-
-            <column name="short_description" type="VARCHAR(255)">
-                <constraints nullable="true"/>
-            </column>
-
-            <column name="full_description" type="TEXT">
-                <constraints nullable="true"/>
-            </column>
-
-            <column name="profile_image" type="VARCHAR(255)">
-                <constraints nullable="true"/>
-            </column>
-
-            <column name="image_gallery" type="JSONB">
-                <constraints nullable="true"/>
             </column>
         </createTable>
     </changeSet>

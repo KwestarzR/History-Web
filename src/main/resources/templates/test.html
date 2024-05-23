@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl" >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>His Web App - Mapa</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/styles.css}">
+    <link rel="icon" type="image/x-icon" sizes="any" href="/icon/favicon.ico?v=M44lzPylqQ">
+    <link rel="apple-touch-icon" type="image/png" href="/icon/apple-touch-icon.png">
+    <script th:src="@{/webjars/jquery/3.6.0/jquery.min.js}"></script>
+    <script th:src="@{/js/test.js}"></script>
+<body onload="initTest()">
+<div class="content">
+    <h1>Welcome to Simple Thymeleaf Test Page</h1>
+    <p>This is a basic example of using Thymeleaf.</p>
+    <div id="map-info">
+    <table>
+        <tr>
+            <td class="label-column">Id:</td>
+            <td class="value-column"><input type="number" id="id" value="123"></td>
+        </tr>
+        <tr>
+            <td class="label-column">Title:</td>
+            <td class="value-column"><input type="text" id="title" value="N / A"></td>
+        </tr>
+        <tr>
+            <td class="label-column">Param:</td>
+            <td class="value-column"><input type="text" id="param" value="N / A"></td>
+        </tr>
+    </table>
+    </div>
+    <button id="testButton">Test</button>
+</div>
+</body>
+</html>

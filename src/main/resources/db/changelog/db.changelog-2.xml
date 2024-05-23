@@ -1,21 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <databaseChangeLog
         xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.8.xsd">
 
-    <changeSet id="add_test_location" author="kwestarzR">
-        <insert tableName="LOCATIONS">
-            <column name="id_url" value="zamek"/>
-            <column name="title" value="Zamek Królewski"/>
-            <column name="latitude" value="52.409538"/>
-            <column name="longitude" value="16.931992"/>
-            <column name="short_description" value="null" />
-            <column name="full_description" value="null" />
-            <column name="profile_image" value="null" />
-            <column name="image_gallery" value="null" />
-        </insert>
+    <changeSet id="create-table-LOCATIONS" author="kwestarzR">
+        <createTable tableName="LOCATIONS">
+            <!-- id-url column as primary key (with unique constraint) -->
+            <column name="id_url" type="VARCHAR(255)">
+                <constraints primaryKey="true" unique="true" nullable="false"/>
+            </column>
+
+            <column name="title" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="latitude" type="DOUBLE">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="longitude" type="DOUBLE">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="short_description" type="VARCHAR(255)">
+                <constraints nullable="true"/>
+            </column>
+
+            <column name="full_description" type="TEXT">
+                <constraints nullable="true"/>
+            </column>
+
+            <column name="profile_image" type="VARCHAR(255)">
+                <constraints nullable="true"/>
+            </column>
+
+            <column name="image_gallery" type="JSONB">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
     </changeSet>
 
 </databaseChangeLog>
