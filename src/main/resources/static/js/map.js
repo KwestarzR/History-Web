@@ -1,5 +1,7 @@
 let map;
+let saveMarker = null;
 let markers = [];
+let saveButton = null;
 
 function initMap() {
 
@@ -18,6 +20,9 @@ function initMap() {
         { lat: 52.409538, lng: 16.931992, title: "Royal Castle" },
         { lat: 52.404438, lng: 16.947124, title: "Palm House" }
     ]);
+
+    document.getElementById('modeSwitch').addEventListener('change', modeSwitchHandler);
+    saveButton = document.getElementById('saveButton');
 }
 
 function putMarkersOnMap(locations) {
@@ -28,18 +33,113 @@ function putMarkersOnMap(locations) {
             title: location.title
         });
 
-        marker('click', function() {
+        marker.addListener('click', function() {
             markerClickHandler(marker, location);
         });
 
         markers.push(marker);
 
-
     });
 }
 
+function modeSwitchHandler() {
+    if (document.getElementById('modeSwitch').value === 'enabled') {
+        enableSavingLocations();
+    }
+    else disableSavingLocations();
+}
+
+function enableSavingLocations() {
+    map.addListener('click', mapClickerHandler);
+    saveButton.addEventListener('click', saveLocation);
+    if (saveMarker) {
+        saveMarker.setMap(map);
+        let location = saveMarker.getPosition();
+        printTable("New Location", location.lat(), location.lng());
+    }
+    else printTable("New Location", "Waiting for input", "Waiting for input");
+
+    document.getElementById('lat').addEventListener('input', putSaveMarkerFromTextbox);
+    document.getElementById('lng').addEventListener('input', putSaveMarkerFromTextbox);
+}
+
+function disableSavingLocations() {
+    google.maps.event.clearListeners(map, 'click');
+    saveButton.removeEventListener('click', saveLocation);
+    if (saveMarker) saveMarker.setMap(null);
+
+    document.getElementById('lat').removeEventListener('input', putSaveMarkerFromTextbox);
+    document.getElementById('lng').removeEventListener('input', putSaveMarkerFromTextbox);
+    printTable("N / A", "N / A", "N / A");
+}
+
+function mapClickerHandler(event) {
+    putSaveMarker(event.latLng);
+}
+
+
+function putSaveMarkerFromTextbox(rawValue) {
+    let lat = parseFloat(document.getElementById('lat').value);
+    let lng = parseFloat(document.getElementById('lng').value);
+    if (isNaN(lat) || isNaN(lng)) {
+        console.log("Invalid coordinates");
+    }
+    else putSaveMarker(new google.maps.event.LatLng(lat, lng));
+}
+
+function putSaveMarker(location) {
+    if (saveMarker) {
+        saveMarker.setPosition(location);
+    }
+    else {
+        saveMarker = new google.maps.Marker({
+            position: location,
+            map: map
+        });
+    }
+
+    printTable("New Location", location.lat(), location.lng());
+}
+
+
+function saveLocation() {
+    if (saveMarker) {
+        const jsonData = createJsonData(saveMarker.getPosition())
+        $.ajax({
+            url: '/locations/save',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(jsonData),
+            success: function (response) {
+                alert('Location saved successfully!');
+            },
+            error: function (error) {
+                console.error('Error:', error);
+                alert("Error saving location");
+            }
+        });
+    }
+}
+
+function createJsonData(location) {
+    return {
+        id_url: "test",
+        title: "Test title",
+        latitude: location.lat(),
+        longitude: location.lng(),
+        short_description: null,
+        full_description: null,
+        profile_image: null,
+        image_gallery: null
+    };
+}
+
 function markerClickHandler(marker, location) {
-    document.getElementById('lat').textContent = location.lat.toFixed(6);
-    document.getElementById('lng').textContent = location.lng.toFixed(6);
-    document.getElementById('title').textContent = location.title;
+    printTable(location.title, location.lat, location.lng);
+}
+
+function printTable(title, lat, lng) {
+    document.getElementById('title').textContent = title;
+    document.getElementById('lat').textContent = lat
+    document.getElementById('lng').textContent = lng;
 }

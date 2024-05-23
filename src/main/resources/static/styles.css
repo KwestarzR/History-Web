@@ -12,10 +12,14 @@ body {
 .content {
     background-color: white;
     text-align: center;
-    height: 100%;
     width: 80%;
-    padding: 2%;
+    padding: 1%;
     margin-top: 0;
+    min-height: 100vh;
+    box-sizing: border-box; /* Include padding and border in total width/height */
+    flex-grow: 1; /* Allow content to expand to fill available space */
+    display: flex;
+    flex-direction: column;
 }
 
 #map {
@@ -24,8 +28,24 @@ body {
     border: 1px solid black;
 }
 
-#map-info {
-    margin-top: 10px;
+#map-info table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+#map-info td {
+    padding: 8px;
+    border: 1px solid #ccc;
+}
+
+#map-info input[type="text"] {
+    width: 100%;
+    padding: 4px;
+}
+
+
+#controls {
+    margin: 10px;
 }
 
 .info-box {
