@@ -104,12 +104,22 @@ function putSaveMarker(location) {
 
 function saveLocation() {
     if (saveMarker) {
-        const jsonData = createJsonData(saveMarker.getPosition())
+        const location = saveMarker.getPosition();
+        const jsonData = createJsonData(location);
         $.ajax({
             url: '/locations/save',
             type: 'POST',
             contentType: 'application/json',
-            data: JSON.stringify(jsonData),
+            data: JSON.stringify({
+                id_url: "test",
+                title: "Test title",
+                latitude: location.lat(),
+                longitude: location.lng(),
+                short_description: null,
+                full_description: null,
+                profileImage: null,
+                imageGallery: null
+            }),
             success: function (response) {
                 alert('Location saved successfully!');
             },
@@ -123,14 +133,14 @@ function saveLocation() {
 
 function createJsonData(location) {
     return {
-        id_url: "test",
+        idUrl: "test",
         title: "Test title",
         latitude: location.lat(),
         longitude: location.lng(),
         short_description: null,
         full_description: null,
-        profile_image: null,
-        image_gallery: null
+        profileImage: null,
+        imageGallery: null
     };
 }
 
