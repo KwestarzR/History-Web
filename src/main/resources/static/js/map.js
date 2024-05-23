@@ -208,8 +208,8 @@ function createJsonData(location) {
         title: "Test title",
         latitude: location.lat(),
         longitude: location.lng(),
-        short_description: null,
-        full_description: null,
+        shortDescription: null,
+        fullDescription: null,
         profileImage: null,
         imageGallery: null
     };

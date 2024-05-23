@@ -37,7 +37,7 @@
                 <constraints nullable="true"/>
             </column>
 
-            <column name="image_gallery" type="JSONB">
+            <column name="image_gallery" type="VARCHAR(255)">
                 <constraints nullable="true"/>
             </column>
         </createTable>
