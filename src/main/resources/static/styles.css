@@ -1,7 +1,6 @@
 body {
     margin: 0;
     padding: 0;
-    height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -16,16 +15,17 @@ body {
     text-align: center;
     width: 80%;
     padding: 1%;
-    margin-top: 0;
-    min-height: 100vh;
+    margin: auto;
     box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
     flex-grow: 1;
     display: flex;
     flex-direction: column;
 }
 
 #map {
-    height: 750px;
+    height: 730px;
     width: 100%;
     border: 1px solid #444444; /* Dark border */
 }
@@ -51,6 +51,12 @@ body {
     width: 75%;
 }
 
+#shortDesc {
+    width: 80%;
+    height: 3em;
+    text-align: center;
+}
+
 #controls {
     margin: 10px;
     color: #ffffff; /* Light text color */
@@ -73,6 +79,12 @@ button {
 
 button:hover {
     background-color: #555555; /* Slightly lighter on hover */
+}
+
+#shortDesc {
+    width: 80%;
+    height: 3em;
+    text-align: center; /* Center text within input fields */
 }
 
 @media only screen and (max-width: 768px) {
