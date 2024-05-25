@@ -95,11 +95,16 @@ function initMap() {
 
     map = new google.maps.Map(document.getElementById('map'), mapOptions);
 
-    putMarkersOnMap([
-        { lat: 52.408266, lng: 16.933519, title: "Old Market Square" },
-        { lat: 52.409538, lng: 16.931992, title: "Royal Castle" },
-        { lat: 52.404438, lng: 16.947124, title: "Palm House" }
-    ]);
+    fetch('/api/locations')
+        .then(response => response.json())
+        .then(locations => {
+            putMarkersOnMap(locations);
+        })
+        .catch(error => {
+            console.error('Error fetching locations: ', error);
+            alert('Error fetching locations');
+        })
+
 
     document.getElementById('modeSwitch').addEventListener('change', modeSwitchHandler);
     saveButton = document.getElementById('saveButton');
@@ -108,13 +113,13 @@ function initMap() {
 function putMarkersOnMap(locations) {
     locations.forEach(function(location) {
         const marker = new google.maps.Marker({
-            position: { lat: location.lat, lng: location.lng },
+            position: { lat: location.latitude, lng: location.longitude },
             map: map,
             title: location.title
         });
 
         marker.addListener('click', function() {
-            markerClickHandler(marker, location);
+            markerClickHandler(location);
         });
 
         markers.push(marker);
@@ -135,9 +140,9 @@ function enableSavingLocations() {
     if (saveMarker) {
         saveMarker.setMap(map);
         let location = saveMarker.getPosition();
-        printTable("New Location", location.lat(), location.lng());
+        printTable("New Location", location.lat(), location.lng(), "Waiting for input");
     }
-    else printTable("New Location", "Waiting for input", "Waiting for input");
+    else printTable("New Location", "Waiting for input", "Waiting for input", "Waiting for input");
 
     document.getElementById('lat').addEventListener('input', putSaveMarkerFromTextbox);
     document.getElementById('lng').addEventListener('input', putSaveMarkerFromTextbox);
@@ -150,7 +155,7 @@ function disableSavingLocations() {
 
     document.getElementById('lat').removeEventListener('input', putSaveMarkerFromTextbox);
     document.getElementById('lng').removeEventListener('input', putSaveMarkerFromTextbox);
-    printTable("N / A", "N / A", "N / A");
+    printTable("N / A", "N / A", "N / A", "N / A");
 }
 
 function mapClickerHandler(event) {
@@ -178,7 +183,7 @@ function putSaveMarker(location) {
         });
     }
 
-    printTable("New Location", location.lat(), location.lng());
+    printTable("New Location", location.lat(), location.lng(), "Waiting for input");
 }
 
 
@@ -215,12 +220,13 @@ function createJsonData(location) {
     };
 }
 
-function markerClickHandler(marker, location) {
-    printTable(location.title, location.lat, location.lng);
+function markerClickHandler(location) {
+    printTable(location.title, location.latitude, location.longitude, location.shortDescription);
 }
 
-function printTable(title, lat, lng) {
+function printTable(title, lat, lng, shortDescription) {
     document.getElementById('title').value = title;
-    document.getElementById('lat').value = lat
+    document.getElementById('lat').value = lat;
     document.getElementById('lng').value = lng;
+    document.getElementById('shortDesc').value = shortDescription;
 }
