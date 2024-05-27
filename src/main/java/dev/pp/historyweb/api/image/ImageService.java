@@ -46,6 +46,9 @@ public class ImageService {
     }
 
     private Resource loadImage(String filename) throws IOException {
+        if (imagesLocation == null || imagesLocation.isEmpty()) {
+            throw new FileNotFoundException("images.location is not configured");
+        }
         try {
             Path filePath = Paths.get(imagesLocation).resolve(filename).normalize();
             Resource resource = new UrlResource(filePath.toUri());
