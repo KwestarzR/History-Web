@@ -1,0 +1,18 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                                       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.8.xsd">
+
+    <changeSet id="add-fk-locations-profile-image" author="kwestarzR">
+        <preConditions onFail="HALT">
+            <tableExists tableName="IMAGES"/>
+        </preConditions>
+
+        <addForeignKeyConstraint baseTableName="LOCATIONS"
+                                 baseColumnNames="profile_image"
+                                 constraintName="fk_locations_profile_image"
+                                 referencedTableName="IMAGES"
+                                 referencedColumnNames="id"
+                                 onDelete="SET NULL"/>
+    </changeSet>
+</databaseChangeLog>

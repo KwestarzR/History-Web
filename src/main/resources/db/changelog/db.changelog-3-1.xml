@@ -33,7 +33,7 @@
                 <constraints nullable="true"/>
             </column>
 
-            <column name="profile_image" type="VARCHAR(255)">
+            <column name="profile_image" type="BIGINT">
                 <constraints nullable="true"/>
             </column>
 

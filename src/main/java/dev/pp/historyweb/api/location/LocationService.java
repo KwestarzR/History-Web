@@ -10,12 +10,11 @@ import java.util.stream.Collectors;
 @Service
 public class LocationService {
 
-    @Autowired
-    private LocationRepository locationRepository;
+    private final LocationRepository locationRepository;
+
+    private final ModelMapper modelMapper;
 
     @Autowired
-    private ModelMapper modelMapper;
-
     public LocationService(LocationRepository locationRepository, ModelMapper modelMapper) {
         this.locationRepository = locationRepository;
         this.modelMapper = modelMapper;
