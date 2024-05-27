@@ -14,20 +14,29 @@
     <h1>Welcome to Simple Thymeleaf Test Page</h1>
     <p>This is a basic example of using Thymeleaf.</p>
     <div id="map-info">
-    <table>
-        <tr>
-            <td class="label-column">Id:</td>
-            <td class="value-column"><input type="number" id="id" value="123"></td>
-        </tr>
-        <tr>
-            <td class="label-column">Title:</td>
-            <td class="value-column"><input type="text" id="title" value="N / A"></td>
-        </tr>
-        <tr>
-            <td class="label-column">Param:</td>
-            <td class="value-column"><input type="text" id="param" value="N / A"></td>
-        </tr>
-    </table>
+        <table>
+            <tr>
+                <td class="label-column">Title:</td>
+                <td class="value-column"><input type="text" id="title" value="N / A"></td>
+                <td class="profile-image-container" rowspan="4">
+                    <!--                    <img id="profileImage" src="" alt="Location Profile Image">-->
+                    TEST
+                </td>
+            </tr>
+            </tr>
+            <tr>
+                <td class="label-column">Latitude:</td>
+                <td class="value-column"><input type="text" id="lat" value="N / A"></td>
+            </tr>
+            <tr>
+                <td class="label-column">Longitude:</td>
+                <td class="value-column"><input type="text" id="lng" value="N / A"></td>
+            </tr>
+            <tr>
+                <td class="label-column">Short Description:</td>
+                <td class="value-column"><input type="text" id="shortDesc" value="N / A"></td>
+            </tr>
+        </table>
     </div>
     <button id="testButton">Test</button>
 </div>

@@ -24,51 +24,11 @@ body {
     flex-direction: column;
 }
 
-#map {
-    height: 730px;
-    width: 100%;
-    border: 1px solid #444444; /* Dark border */
-}
-
-#map-info table {
-    border-collapse: collapse;
-    width: 100%;
-    table-layout: fixed;
-    background-color: #1a1a1a; /* Match content background */
-}
-
-#map-info td {
-    padding: 8px;
-    border: 1px solid #444444; /* Darker border */
-    color: #ffffff; /* Light text color */
-}
-
-#map-info .label-column {
-    width: 25%;
-}
-
-#map-info .value-column {
-    width: 75%;
-}
-
-#shortDesc {
-    width: 80%;
-    height: 3em;
-    text-align: center;
-}
-
 #controls {
     margin: 10px;
     color: #ffffff; /* Light text color */
 }
 
-.info-box {
-    display: inline-block;
-    margin-right: 5px;
-    color: #ffffff; /* Light text color */
-}
-
-/* Style for buttons */
 button {
     background-color: #333333; /* Dark button background */
     color: #ffffff; /* Light text color */
@@ -81,11 +41,74 @@ button:hover {
     background-color: #555555; /* Slightly lighter on hover */
 }
 
+
+#map {
+    height: 730px;
+    width: 100%;
+    border: 1px solid #444444; /* Dark border */
+}
+
+#map-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+#map-info table {
+    border-collapse: collapse;
+    height: 300px;
+    width: 100%;
+    table-layout: fixed;
+    background-color: #1a1a1a;
+}
+
+#map-info td {
+    padding: 8px;
+    border: 1px solid #444444;
+    color: #ffffff;
+    border-collapse: collapse;
+}
+
+#map-info .label-column {
+    width: 20%;
+}
+
+#map-info .value-column {
+    width: 40%;
+}
+
+#map-info .profile-image-container {
+    width: auto;
+    max-width: 60%;
+    height: auto;
+    max-height: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
 #shortDesc {
     width: 80%;
     height: 3em;
-    text-align: center; /* Center text within input fields */
+    text-align: center;
 }
+
+#profileImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/*.info-box {*/
+/*    display: inline-block;*/
+/*    margin-right: 5px;*/
+/*    color: #ffffff; !* Light text color *!*/
+/*}*/
+
+/* Style for buttons */
+
+
 
 @media only screen and (max-width: 768px) {
     .content {

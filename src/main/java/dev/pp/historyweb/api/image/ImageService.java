@@ -41,7 +41,7 @@ public class ImageService {
             return ResponseEntity.ok().headers(headers).body(resource);
         }
         catch (IOException e) {
-            return ResponseEntity.notFound().build();
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Error loading image", e);
         }
     }
 

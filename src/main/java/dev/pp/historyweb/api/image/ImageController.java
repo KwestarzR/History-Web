@@ -26,6 +26,9 @@ public class ImageController {
     @GetMapping("/profile/{idUrl}")
     public ResponseEntity<Resource> getImage(@PathVariable String idUrl) {
         Location location = locationRepository.findByIdUrl(idUrl);
+        if (location.getProfileImage() == null) {
+            return ResponseEntity.notFound().build();
+        }
         return imageService.loadProfileImage(location.getProfileImage());
     }
 
