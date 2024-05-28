@@ -23,7 +23,7 @@ public class Location {
 
     private String shortDescription;
     private String fullDescription;
-    private Long profileImage;
+    private Long profileImageId;
     private String imageGallery;
 
 }

@@ -12,14 +12,4 @@ public class LocationMarkerDto {
     private double longitude;
     private String shortDescription;
 
-    public LocationMarkerDto() {}
-
-    public LocationMarkerDto(String idUrl, String title, double latitude,
-                             double longitude, String shortDescription) {
-        this.idUrl = idUrl;
-        this.title = title;
-        this.latitude = latitude;
-        this.longitude = longitude;
-        this.shortDescription = shortDescription;
-    }
 }

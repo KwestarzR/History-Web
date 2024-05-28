@@ -24,12 +24,12 @@ public class ImageController {
     }
 
     @GetMapping("/profile/{idUrl}")
-    public ResponseEntity<Resource> getImage(@PathVariable String idUrl) {
+    public ResponseEntity<Resource> getProfileImage(@PathVariable String idUrl) {
         Location location = locationRepository.findByIdUrl(idUrl);
-        if (location.getProfileImage() == null) {
+        if (location == null || location.getProfileImageId() == null) {
             return ResponseEntity.notFound().build();
         }
-        return imageService.loadProfileImage(location.getProfileImage());
+        return imageService.loadProfileImage(location.getProfileImageId());
     }
 
 }

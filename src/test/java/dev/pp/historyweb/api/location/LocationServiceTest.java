@@ -1,18 +1,16 @@
 package dev.pp.historyweb.api.location;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.test.context.SpringBootTest;
-
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-@SpringBootTest
 public class LocationServiceTest {
 
     @Mock
@@ -21,18 +19,21 @@ public class LocationServiceTest {
     @InjectMocks
     private LocationService locationService;
 
-    @Test
-    public void saveTest() {
-        Location location = new Location();
+    private Location location;
+
+    @BeforeEach
+    public void setUp() {
+        location = new Location();
         location.setIdUrl("test-location");
         location.setTitle("Test Location");
         location.setLatitude(1.0);
         location.setLongitude(2.0);
+    }
 
+    @Test
+    public void saveTest() {
         when(locationRepository.save(location)).thenReturn(location);
-
         Location savedLocation = locationService.save(location);
-
         verify(locationRepository, times(1)).save(any(Location.class));
         assertNotNull(savedLocation);
         assertEquals("test-location", savedLocation.getIdUrl());
