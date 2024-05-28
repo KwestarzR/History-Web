@@ -9,7 +9,7 @@
         <insert tableName="images">
             <column name="id" valueNumeric="1"/>
             <column name="name" value="sphinx.jpeg"/>
-            <column name="type" value="JPG"/>
+            <column name="type" value="JPEG"/>
         </insert>
 
         <insert tableName="images">
@@ -20,8 +20,8 @@
 
         <insert tableName="images">
             <column name="id" valueNumeric="3"/>
-            <column name="name" value="wild-animal.jpeg"/>
-            <column name="type" value="JPG"/>
+            <column name="name" value="wild-animal.jpg"/>
+            <column name="type" value="JPEG"/>
         </insert>
     </changeSet>
 

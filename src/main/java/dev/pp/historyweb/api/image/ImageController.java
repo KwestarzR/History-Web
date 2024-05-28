@@ -4,11 +4,13 @@ import dev.pp.historyweb.api.location.Location;
 import dev.pp.historyweb.api.location.LocationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.Resource;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.io.IOException;
 
 @RestController
 @RequestMapping("/api/images")
@@ -30,6 +32,16 @@ public class ImageController {
             return ResponseEntity.notFound().build();
         }
         return imageService.loadProfileImage(location.getProfileImageId());
+    }
+
+    @PostMapping("/upload")
+    public ResponseEntity<Image> uploadImage(@RequestParam("file") MultipartFile file) {
+        try {
+            Image image = imageService.saveImage(file);
+            return ResponseEntity.ok(image);
+        } catch (IOException e) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Error uploading image", e);
+        }
     }
 
 }

@@ -9,13 +9,17 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.MalformedURLException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Objects;
 
 @Service
 public class ImageServiceImpl implements ImageService {
@@ -30,6 +34,7 @@ public class ImageServiceImpl implements ImageService {
         this.imageRepository = imageRepository;
     }
 
+    @Override
     public ResponseEntity<Resource> loadProfileImage(Long imageId) {
         Image image = imageRepository.findById(imageId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Image not found with id: " + imageId));
@@ -60,5 +65,25 @@ public class ImageServiceImpl implements ImageService {
         } catch (MalformedURLException e) {
             throw new FileNotFoundException("File not found: " + filename);
         }
+    }
+
+    @Override
+    public Image saveImage(MultipartFile file) throws IOException {
+        String fileName = StringUtils.cleanPath(Objects.requireNonNull(file.getOriginalFilename()));
+        MediaType mediaType = MediaType.parseMediaType(Objects.requireNonNull(file.getContentType()));
+
+        if (fileName.isEmpty() || fileName.contains("..")) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid image file name: " + fileName);
+        }
+
+        Path targetLocation = Paths.get(imagesLocation).resolve(fileName);
+        if (Files.exists(targetLocation)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "File already exists: " + fileName);
+        }
+
+        Image image = new Image(fileName, mediaType);
+        imageRepository.save(image);
+        Files.copy(file.getInputStream(), targetLocation);
+        return image;
     }
 }
