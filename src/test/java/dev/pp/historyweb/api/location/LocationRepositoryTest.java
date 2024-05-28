@@ -23,7 +23,7 @@ public class LocationRepositoryTest {
     }
 
     @Test
-    public void findByIdUrl() {
+    void findByIdUrl() {
         String idUrl = "1";
         Location location = new Location();
         location.setIdUrl(idUrl);

@@ -22,7 +22,7 @@ public class LocationServiceTest {
     private Location location;
 
     @BeforeEach
-    public void setUp() {
+    void setUp() {
         location = new Location();
         location.setIdUrl("test-location");
         location.setTitle("Test Location");
@@ -31,7 +31,7 @@ public class LocationServiceTest {
     }
 
     @Test
-    public void saveTest() {
+    void saveTest() {
         when(locationRepository.save(location)).thenReturn(location);
         Location savedLocation = locationServiceImpl.save(location);
         verify(locationRepository, times(1)).save(any(Location.class));

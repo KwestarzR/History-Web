@@ -17,7 +17,7 @@ public class WebControllerTest {
     private MockMvc mockMvc;
 
     @Test
-    public void testGetMap() throws Exception {
+    void testGetMap() throws Exception {
         mockMvc.perform(MockMvcRequestBuilders.get("/map"))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.view().name("map"));

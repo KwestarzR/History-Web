@@ -6,6 +6,7 @@ import org.apache.commons.lang3.reflect.FieldUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.io.TempDir;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -14,17 +15,21 @@ import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.spy;
-import static org.mockito.Mockito.when;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class ImageServiceTest {
@@ -35,18 +40,21 @@ public class ImageServiceTest {
     @InjectMocks
     private ImageServiceImpl imageServiceImpl;
 
+    @TempDir
+    Path tempDir;
+
     private final Long imageId = 1L;
     private Image image = new Image();
     private final String validImageName = "testImage.jpg";
+    String imagesLocation;
 
     @BeforeEach
-    void setUp() throws IllegalAccessException, IOException {
+    void setUp() throws IOException {
         imageServiceImpl = new ImageServiceImpl(imageRepository);
-        String imagesLocation = new ClassPathResource((validImageName)).getFile().getParent();
-        FieldUtils.writeField(imageServiceImpl, "imagesLocation", imagesLocation, true);
+        imagesLocation = new ClassPathResource((validImageName)).getFile().getParent();
         image = new Image();
         image.setId(imageId);
-        image.setType("JPG");
+        image.setType(ImageType.JPEG);
         image.setMediaType(MediaType.IMAGE_JPEG);
     }
 
@@ -54,6 +62,8 @@ public class ImageServiceTest {
     @Test
     void testLoadImage_Success() throws Exception {
         image.setName(validImageName);
+        FieldUtils.writeField(imageServiceImpl, "imagesLocation", imagesLocation, true);
+
         imageServiceImpl = spy(imageServiceImpl);
         Method loadImageMethod = ImageServiceImpl.class.getDeclaredMethod("loadImage",
                 String.class);
@@ -68,6 +78,8 @@ public class ImageServiceTest {
     @Test
     void testLoadImage_NotFound() throws Exception {
         image.setName("notExistentImage.jpg");
+        FieldUtils.writeField(imageServiceImpl, "imagesLocation", imagesLocation, true);
+
         imageServiceImpl = spy(imageServiceImpl);
         Method loadImageMethod = ImageServiceImpl.class.getDeclaredMethod("loadImage",
                 String.class);
@@ -81,8 +93,9 @@ public class ImageServiceTest {
     }
 
     @Test
-    void testLoadProfileImage_Success() {
+    void testLoadProfileImage_Success() throws IllegalAccessException {
         image.setName(validImageName);
+        FieldUtils.writeField(imageServiceImpl, "imagesLocation", imagesLocation, true);
 
         when(imageRepository.findById(imageId)).thenReturn(Optional.of(image));
 
@@ -94,8 +107,9 @@ public class ImageServiceTest {
     }
 
     @Test
-    void testLoadProfileImage_NotFound() {
+    void testLoadProfileImage_NotFound() throws IllegalAccessException {
         image.setName("notExistentImage.jpg");
+        FieldUtils.writeField(imageServiceImpl, "imagesLocation", imagesLocation, true);
 
         when(imageRepository.findById(imageId)).thenReturn(Optional.of(image));
 
@@ -105,5 +119,62 @@ public class ImageServiceTest {
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, exception.getStatusCode());
 
     }
+
+    @Test
+    void testSaveImage_Success() throws IOException, IllegalAccessException {
+        image.setName(validImageName);
+        FieldUtils.writeField(imageServiceImpl, "imagesLocation", tempDir.toString(), true);
+
+        byte[] content = Files.readAllBytes(Paths.get(imagesLocation + "/" + validImageName));
+        MockMultipartFile mockMultipartFile = new MockMultipartFile(
+                "file", validImageName, image.getMediaType().toString(), content);
+
+        when(imageRepository.save(any(Image.class))).thenAnswer(invocation -> {
+            Image savedImage = invocation.getArgument(0);
+            savedImage.setId(imageId);
+            return savedImage;
+        });
+        Image savedImage = imageServiceImpl.saveImage(mockMultipartFile);
+
+        assertNotNull(savedImage);
+        assertEquals(validImageName, savedImage.getName());
+        assertEquals(image.getMediaType().toString(), savedImage.getMediaType().toString());
+        verify(imageRepository, times(1)).save(any(Image.class));
+    }
+
+    @Test
+    void testSaveImage_InvalidFileName() throws IllegalAccessException {
+        image.setName(validImageName);
+        FieldUtils.writeField(imageServiceImpl, "imagesLocation", imagesLocation, true);
+
+
+        MockMultipartFile mockMultipartFile = new MockMultipartFile(
+                "file", "invalidFileName..jpg", image.getMediaType().toString(), new byte[0]);
+
+        ResponseStatusException exception = assertThrows(
+                ResponseStatusException.class, () -> imageServiceImpl.saveImage(mockMultipartFile));
+
+        assertEquals(HttpStatus.BAD_REQUEST, exception.getStatusCode());
+        assertEquals("Invalid image file name: invalidFileName..jpg", exception.getReason());
+    }
+
+    @Test
+    void testSaveImage_FileAlreadyExists() throws IOException, IllegalAccessException {
+        image.setName(validImageName);
+        FieldUtils.writeField(imageServiceImpl, "imagesLocation", imagesLocation, true);
+
+
+        byte[] content = Files.readAllBytes(Paths.get(imagesLocation + "/" + validImageName));
+        MockMultipartFile mockMultipartFile = new MockMultipartFile(
+                "file", validImageName, image.getMediaType().toString(), content);
+
+        ResponseStatusException exception = assertThrows(ResponseStatusException.class,
+                () -> imageServiceImpl.saveImage(mockMultipartFile));
+        assertEquals(HttpStatus.CONFLICT, exception.getStatusCode());
+        assertEquals("File already exists: " + validImageName, exception.getReason());
+
+    }
+
+
 
 }

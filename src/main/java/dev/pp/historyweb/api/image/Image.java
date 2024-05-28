@@ -26,11 +26,6 @@ public class Image {
 
     public Image() {}
 
-    public Image(String name, String type) {
-        this.name = name;
-        this.type = ImageType.fromString(type);
-        this.mediaType = MediaType.parseMediaType(type);
-    }
 
     public Image(String name, MediaType mediaType) {
         this.name = name;
@@ -47,17 +42,6 @@ public class Image {
         }
     }
 
-    private String normalizeType(String type) {
-        if(type.equalsIgnoreCase("jpg") || type.equalsIgnoreCase("jpeg")) {
-            return "JPG";
-        }
-        else if(type.equalsIgnoreCase("png")) {
-            return "PNG";
-        }
-        else {
-            throw new IllegalArgumentException("Unsupported image type: " + type);
-        }
-    }
 
     private MediaType determineMediaType(ImageType imageType) {
         switch (imageType) {

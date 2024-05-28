@@ -30,12 +30,12 @@ public class LocationControllerTest {
     private ObjectMapper objectMapper;
 
     @BeforeEach
-    public void setUp() {
+    void setUp() {
         MockitoAnnotations.openMocks(this);
     }
 
     @Test
-    public void testSaveLocation() throws Exception {
+    void testSaveLocation() throws Exception {
         Location location = new Location();
         location.setIdUrl("test-location");
         location.setTitle("Test Location");
