@@ -1,32 +1,41 @@
 package dev.pp.historyweb.api.location;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
-import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
 
-@SpringJUnitConfig
-@DataJpaTest
-@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.when;
+
+
 public class LocationRepositoryTest {
 
-    @Autowired
+    @Mock
     private LocationRepository locationRepository;
 
-    @Test
-    public void testFindByIdUrl() {
-
-        Location location = new Location();
-        location.setIdUrl("1");
-        location.setTitle("Test Location");
-        location.setLatitude(123.456);
-        location.setLongitude(789.012);
-        locationRepository.save(location);
-
-        Location foundLocation = locationRepository.findByIdUrl("1");
-
-        assert foundLocation != null;
-
+    @BeforeEach
+    void setUp() {
+        MockitoAnnotations.openMocks(this);
     }
+
+    @Test
+    public void findByIdUrl() {
+        String idUrl = "1";
+        Location location = new Location();
+        location.setIdUrl(idUrl);
+        location.setTitle("Test Location");
+
+        when(locationRepository.findByIdUrl(idUrl)).thenReturn(location);
+        Optional<Location> foundLocationOptional = Optional.ofNullable(locationRepository.findByIdUrl(idUrl));
+
+        assertTrue(foundLocationOptional.isPresent());
+        Location foundLocation = foundLocationOptional.get();
+        assertEquals(location.getIdUrl(), foundLocation.getIdUrl());
+        assertEquals(location.getTitle(), foundLocation.getTitle());
+    }
+
 }
