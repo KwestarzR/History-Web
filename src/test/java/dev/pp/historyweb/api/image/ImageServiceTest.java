@@ -33,33 +33,33 @@ public class ImageServiceTest {
     private ImageRepository imageRepository;
 
     @InjectMocks
-    private ImageService imageService;
+    private ImageServiceImpl imageServiceImpl;
 
-    private Long imageId = 1L;
+    private final Long imageId = 1L;
     private Image image = new Image();
-    private String validImageName = "testImage.jpg";
-    private String imagesLocation;
+    private final String validImageName = "testImage.jpg";
 
     @BeforeEach
     void setUp() throws IllegalAccessException, IOException {
-        imageService = new ImageService(imageRepository);
-        imagesLocation = getClasspathResource(validImageName).getFile().getParent();
-        FieldUtils.writeField(imageService, "imagesLocation", imagesLocation, true);
+        imageServiceImpl = new ImageServiceImpl(imageRepository);
+        String imagesLocation = new ClassPathResource((validImageName)).getFile().getParent();
+        FieldUtils.writeField(imageServiceImpl, "imagesLocation", imagesLocation, true);
         image = new Image();
         image.setId(imageId);
         image.setType("JPG");
         image.setMediaType(MediaType.IMAGE_JPEG);
     }
 
+
     @Test
     void testLoadImage_Success() throws Exception {
         image.setName(validImageName);
-        imageService = spy(imageService);
-        Method loadImageMethod = ImageService.class.getDeclaredMethod("loadImage",
+        imageServiceImpl = spy(imageServiceImpl);
+        Method loadImageMethod = ImageServiceImpl.class.getDeclaredMethod("loadImage",
                 String.class);
         loadImageMethod.setAccessible(true);
 
-        Resource resource = (Resource) loadImageMethod.invoke(imageService, image.getName());
+        Resource resource = (Resource) loadImageMethod.invoke(imageServiceImpl, image.getName());
 
         assertNotNull(resource);
         assertTrue(resource.exists());
@@ -68,13 +68,13 @@ public class ImageServiceTest {
     @Test
     void testLoadImage_NotFound() throws Exception {
         image.setName("notExistentImage.jpg");
-        imageService = spy(imageService);
-        Method loadImageMethod = ImageService.class.getDeclaredMethod("loadImage",
+        imageServiceImpl = spy(imageServiceImpl);
+        Method loadImageMethod = ImageServiceImpl.class.getDeclaredMethod("loadImage",
                 String.class);
         loadImageMethod.setAccessible(true);
 
         Throwable exception = assertThrows(InvocationTargetException.class,
-                () -> loadImageMethod.invoke(imageService, image.getName()));
+                () -> loadImageMethod.invoke(imageServiceImpl, image.getName()));
 
         assertInstanceOf(FileNotFoundException.class, exception.getCause(), "Expected FileNotFoundException but got " + exception.getCause().getClass());
 
@@ -86,7 +86,7 @@ public class ImageServiceTest {
 
         when(imageRepository.findById(imageId)).thenReturn(Optional.of(image));
 
-        ResponseEntity<Resource> response = imageService.loadProfileImage(imageId);
+        ResponseEntity<Resource> response = imageServiceImpl.loadProfileImage(imageId);
 
         assertEquals(MediaType.IMAGE_JPEG, response.getHeaders().getContentType());
         assertNotNull(response.getBody());
@@ -100,14 +100,10 @@ public class ImageServiceTest {
         when(imageRepository.findById(imageId)).thenReturn(Optional.of(image));
 
         ResponseStatusException exception = assertThrows(ResponseStatusException.class ,
-                () -> imageService.loadProfileImage(imageId));
+                () -> imageServiceImpl.loadProfileImage(imageId));
 
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, exception.getStatusCode());
 
-    }
-
-    private Resource getClasspathResource(String fileName) {
-        return new ClassPathResource(fileName);
     }
 
 }

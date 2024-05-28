@@ -17,7 +17,7 @@ public class LocationServiceTest {
     private LocationRepository locationRepository;
 
     @InjectMocks
-    private LocationService locationService;
+    private LocationServiceImpl locationServiceImpl;
 
     private Location location;
 
@@ -33,7 +33,7 @@ public class LocationServiceTest {
     @Test
     public void saveTest() {
         when(locationRepository.save(location)).thenReturn(location);
-        Location savedLocation = locationService.save(location);
+        Location savedLocation = locationServiceImpl.save(location);
         verify(locationRepository, times(1)).save(any(Location.class));
         assertNotNull(savedLocation);
         assertEquals("test-location", savedLocation.getIdUrl());
