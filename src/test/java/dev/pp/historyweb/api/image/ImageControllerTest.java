@@ -22,10 +22,13 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.Arrays;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 import static org.mockito.ArgumentMatchers.any;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -65,6 +68,20 @@ public class ImageControllerTest {
     }
 
     @Test
+    void testGetAllImageIds() throws Exception {
+        List<Long> imageIds = Arrays.asList(imageId, 2L);
+        ResponseEntity<List<Long>> response = new ResponseEntity<>(imageIds, HttpStatus.OK);
+        when(imageService.getAllImageIds()).thenReturn(response);
+
+        mockMvc.perform(get("/api/images/ids"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0]").value(imageId))
+                .andExpect(jsonPath("$[1]").value(2L));
+    }
+
+
+
+    @Test
     void testGetProfileImage_Success() {
         long profileImageId = 1L;
         location.setProfileImageId(profileImageId);
@@ -81,6 +98,21 @@ public class ImageControllerTest {
         assertNotNull(response);
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertEquals(MediaType.IMAGE_JPEG, response.getHeaders().getContentType());
+        assertNotNull(response.getBody());
+    }
+
+    @Test
+    void testGetImage_Success() {
+        Resource resource = new ClassPathResource(validImageName);
+        when(imageService.loadImageAsResponse(imageId)).thenReturn(ResponseEntity.ok()
+                .contentType(image.getMediaType())
+                .body(resource));
+
+        ResponseEntity<Resource> response = imageController.getImage(imageId);
+
+        assertNotNull(response);
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals(image.getMediaType(), response.getHeaders().getContentType());
         assertNotNull(response.getBody());
     }
 

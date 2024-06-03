@@ -25,6 +25,8 @@ import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -52,10 +54,22 @@ public class ImageServiceTest {
     void setUp() throws IOException {
         imageServiceImpl = new ImageServiceImpl(imageRepository);
         imagesLocation = new ClassPathResource((validImageName)).getFile().getParent();
-        image = new Image();
         image.setId(imageId);
         image.setType(ImageType.JPEG);
         image.setMediaType(MediaType.IMAGE_JPEG);
+    }
+
+    @Test
+    void testGetallImageIds() {
+        Image image2 = new Image();
+        image2.setId(2L);
+
+        when(imageRepository.findAll()).thenReturn(Arrays.asList(image, image2));
+        ResponseEntity<List<Long>> response = imageServiceImpl.getAllImageIds();
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals(2, response.getBody().size());
+        assertEquals(Arrays.asList(1L, 2L), response.getBody());
     }
 
 
