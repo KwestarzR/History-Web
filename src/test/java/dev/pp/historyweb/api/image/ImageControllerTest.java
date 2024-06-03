@@ -72,7 +72,7 @@ public class ImageControllerTest {
         when(locationRepository.findByIdUrl(idUrl)).thenReturn(location);
 
         Resource resource = new ClassPathResource(validImageName);
-        when(imageService.loadProfileImage(profileImageId)).thenReturn(ResponseEntity.ok()
+        when(imageService.loadImageAsResponse(profileImageId)).thenReturn(ResponseEntity.ok()
                 .contentType(MediaType.IMAGE_JPEG)
                 .body(resource));
 

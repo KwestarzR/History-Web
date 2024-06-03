@@ -19,6 +19,7 @@ import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 import java.util.Objects;
 
 @Service
@@ -35,7 +36,16 @@ public class ImageServiceImpl implements ImageService {
     }
 
     @Override
-    public ResponseEntity<Resource> loadProfileImage(Long imageId) {
+    public ResponseEntity<List<Long>> getAllImageIds() {
+        List<Long> imageIds = imageRepository.findAll()
+                .stream()
+                .map(Image::getId)
+                .toList();
+        return new ResponseEntity<>(imageIds, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<Resource> loadImageAsResponse(Long imageId) {
         Image image = imageRepository.findById(imageId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Image not found with id: " + imageId));
         try {

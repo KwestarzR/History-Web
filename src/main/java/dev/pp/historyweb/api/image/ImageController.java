@@ -11,6 +11,7 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.io.IOException;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/images")
@@ -25,13 +26,23 @@ public class ImageController {
         this.locationRepository = locationRepository;
     }
 
+    @GetMapping("/ids")
+    public ResponseEntity<List<Long>> getAllImageIds() {
+        return imageService.getAllImageIds();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Resource> getImage(@PathVariable Long id) {
+        return imageService.loadImageAsResponse(id);
+    }
+
     @GetMapping("/profile/{idUrl}")
     public ResponseEntity<Resource> getProfileImage(@PathVariable String idUrl) {
         Location location = locationRepository.findByIdUrl(idUrl);
         if (location == null || location.getProfileImageId() == null) {
             return ResponseEntity.notFound().build();
         }
-        return imageService.loadProfileImage(location.getProfileImageId());
+        return imageService.loadImageAsResponse(location.getProfileImageId());
     }
 
     @PostMapping("/upload")

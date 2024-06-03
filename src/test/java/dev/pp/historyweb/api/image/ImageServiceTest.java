@@ -93,13 +93,13 @@ public class ImageServiceTest {
     }
 
     @Test
-    void testLoadProfileImage_Success() throws IllegalAccessException {
+    void testLoadImage_AsResponse_Success() throws IllegalAccessException {
         image.setName(validImageName);
         FieldUtils.writeField(imageServiceImpl, "imagesLocation", imagesLocation, true);
 
         when(imageRepository.findById(imageId)).thenReturn(Optional.of(image));
 
-        ResponseEntity<Resource> response = imageServiceImpl.loadProfileImage(imageId);
+        ResponseEntity<Resource> response = imageServiceImpl.loadImageAsResponse(imageId);
 
         assertEquals(MediaType.IMAGE_JPEG, response.getHeaders().getContentType());
         assertNotNull(response.getBody());
@@ -107,14 +107,14 @@ public class ImageServiceTest {
     }
 
     @Test
-    void testLoadProfileImage_NotFound() throws IllegalAccessException {
+    void testLoadImage_AsResponse_NotFound() throws IllegalAccessException {
         image.setName("notExistentImage.jpg");
         FieldUtils.writeField(imageServiceImpl, "imagesLocation", imagesLocation, true);
 
         when(imageRepository.findById(imageId)).thenReturn(Optional.of(image));
 
         ResponseStatusException exception = assertThrows(ResponseStatusException.class ,
-                () -> imageServiceImpl.loadProfileImage(imageId));
+                () -> imageServiceImpl.loadImageAsResponse(imageId));
 
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, exception.getStatusCode());
 
