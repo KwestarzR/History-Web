@@ -89,6 +89,10 @@ document.addEventListener("DOMContentLoaded", function() {
     locationForm.addEventListener("submit", function(event) {
         event.preventDefault();
 
+        if (!validateForm()) {
+            return;
+        }
+
         var formData = new FormData(locationForm);
         var formObject = {};
 
@@ -96,7 +100,7 @@ document.addEventListener("DOMContentLoaded", function() {
             formObject[key] = value;
         });
 
-        formObject.profileImageId = selectedImageId;
+        formObject.profileImage = selectedImageId;
         formObject.imageGallery = null;
 
         $.ajax({
@@ -106,10 +110,37 @@ document.addEventListener("DOMContentLoaded", function() {
             data: JSON.stringify(formObject),
             success: function(response) {
                 console.log("Form submitted successfully:", response);
+                $(myModal).modal('hide'); // Hide modal on success
             },
-            error: function(error) {
+            error: function(xhr, status, error) {
                 console.error("Error submitting form:", error);
+                if (xhr.status === 409) {
+                    alert("URL already exists. Please use a different URL."); // Conflict status (409) for URL already exists
+                } else {
+                    alert("Failed to save data. Please try again."); // Default error handling
+                }
             }
         });
     });
+
+    function validateForm() {
+        var idUrl = locationForm.querySelector('#idUrl').value;
+        var latitude = locationForm.querySelector('#latitude').value;
+        var longitude = locationForm.querySelector('#longitude').value;
+
+        // Validate URL (no spaces and only small letters)
+        if (!/^[a-z0-9_-]+$/.test(idUrl)) {
+            alert("URL must contain only lowercase letters, numbers, '-' and '_' characters.");
+            return false;
+        }
+
+        // Validate latitude and longitude (only numbers)
+        if (isNaN(latitude) || isNaN(longitude)) {
+            alert("Latitude and Longitude must be numeric values.");
+            return false;
+        }
+
+        return true;
+    }
+
 });

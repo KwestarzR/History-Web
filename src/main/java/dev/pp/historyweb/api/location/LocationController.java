@@ -1,6 +1,8 @@
 package dev.pp.historyweb.api.location;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,8 +25,12 @@ public class LocationController {
     }
 
     @PostMapping("/save")
-    public Location save(@RequestBody Location location) {
-        return locationService.save(location);
+    public ResponseEntity<?> save(@RequestBody Location location) {
+        if (locationService.existsByUrl(location.getIdUrl())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("URL already exists");
+        }
+        locationService.save(location);
+        return ResponseEntity.ok("Location saved successfully");
     }
 
 }

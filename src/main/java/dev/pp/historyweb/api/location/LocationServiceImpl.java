@@ -20,6 +20,10 @@ public class LocationServiceImpl implements LocationService {
         this.modelMapper = modelMapper;
     }
 
+    public boolean existsByUrl(String url) {
+        return locationRepository.existsByIdUrl(url);
+    }
+
     public Location save(Location location) {
         return locationRepository.save(location);
     }

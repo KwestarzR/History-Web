@@ -34,7 +34,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-public class ImageServiceTest {
+public class ImageServiceImplTest {
 
     @Mock
     private ImageRepository imageRepository;
