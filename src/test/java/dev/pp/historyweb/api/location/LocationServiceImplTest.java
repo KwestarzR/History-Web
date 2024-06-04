@@ -46,16 +46,10 @@ public class LocationServiceImplTest {
     void testExistsByUrl_WhenExists() {
         String existingUrl = "existing-url";
 
-        // Mock behavior of locationRepository.existsByIdUrl
         when(locationRepository.existsByIdUrl(existingUrl)).thenReturn(true);
 
-        // Call the service method
         boolean exists = locationServiceImpl.existsByUrl(existingUrl);
-
-        // Verify the result
         assertTrue(exists);
-
-        // Verify that locationRepository.existsByIdUrl was called once with correct argument
         verify(locationRepository, times(1)).existsByIdUrl(existingUrl);
     }
 
@@ -63,16 +57,10 @@ public class LocationServiceImplTest {
     void testExistsByUrl_WhenNotExists() {
         String nonExistingUrl = "non-existing-url";
 
-        // Mock behavior of locationRepository.existsByIdUrl
         when(locationRepository.existsByIdUrl(nonExistingUrl)).thenReturn(false);
 
-        // Call the service method
         boolean exists = locationServiceImpl.existsByUrl(nonExistingUrl);
-
-        // Verify the result
         assertFalse(exists);
-
-        // Verify that locationRepository.existsByIdUrl was called once with correct argument
         verify(locationRepository, times(1)).existsByIdUrl(nonExistingUrl);
     }
 }

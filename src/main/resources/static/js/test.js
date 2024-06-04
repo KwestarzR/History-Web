@@ -1,19 +1,19 @@
 document.addEventListener("DOMContentLoaded", function() {
-    var openModalBtn = document.getElementById("openModalBtn");
-    var closeModalBtn = document.getElementById("closeModalBtn");
-    var myModal = document.getElementById("myModal");
-    var profileImageSelection = document.getElementById("profileImageSelection");
-    var imagePickerContainer = document.getElementById("imagePickerContainer");
-    var imageContainer = document.getElementById("imageContainer");
-    var prevPageBtn = document.getElementById("prevPageBtn");
-    var nextPageBtn = document.getElementById("nextPageBtn");
-    var addImageBtn = document.getElementById("addImageBtn");
-    var locationForm = document.getElementById("locationForm");
+    let openModalBtn = document.getElementById("openModalBtn");
+    let closeModalBtn = document.getElementById("closeModalBtn");
+    let myModal = document.getElementById("myModal");
+    let profileImageSelection = document.getElementById("profileImageSelection");
+    let imagePickerContainer = document.getElementById("imagePickerContainer");
+    let imageContainer = document.getElementById("imageContainer");
+    let prevPageBtn = document.getElementById("prevPageBtn");
+    let nextPageBtn = document.getElementById("nextPageBtn");
+    let addImageBtn = document.getElementById("addImageBtn");
+    let locationForm = document.getElementById("locationForm");
 
-    var imageIds = [];
-    var currentPage = 0;
+    let imageIds = [];
+    let currentPage = 0;
     const imagesPerPage = 2;
-    var selectedImageId = null;
+    let selectedImageId = null;
 
     function fetchImageIds() {
         $.getJSON('/api/images/ids', function(data) {
@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     function fetchImage(id) {
-        var img = document.createElement('img');
+        let img = document.createElement('img');
         img.src = `/api/images/${id}`;
         img.className = 'image-item';
         img.dataset.id = id;
@@ -93,8 +93,8 @@ document.addEventListener("DOMContentLoaded", function() {
             return;
         }
 
-        var formData = new FormData(locationForm);
-        var formObject = {};
+        let formData = new FormData(locationForm);
+        let formObject = {};
 
         formData.forEach(function(value, key) {
             formObject[key] = value;
@@ -124,9 +124,9 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 
     function validateForm() {
-        var idUrl = locationForm.querySelector('#idUrl').value;
-        var latitude = locationForm.querySelector('#latitude').value;
-        var longitude = locationForm.querySelector('#longitude').value;
+        let idUrl = locationForm.querySelector('#idUrl').value;
+        let latitude = locationForm.querySelector('#latitude').value;
+        let longitude = locationForm.querySelector('#longitude').value;
 
         // Validate URL (no spaces and only small letters)
         if (!/^[a-z0-9_-]+$/.test(idUrl)) {

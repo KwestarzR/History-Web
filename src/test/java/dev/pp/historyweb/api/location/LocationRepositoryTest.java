@@ -41,13 +41,10 @@ public class LocationRepositoryTest {
     void testExistsByIdUrl_WhenExists() {
         String existingIdUrl = "existing-id-url";
 
-        // Mock behavior of locationRepository.existsByIdUrl
         when(locationRepository.existsByIdUrl(existingIdUrl)).thenReturn(true);
 
-        // Call the repository method
         boolean exists = locationRepository.existsByIdUrl(existingIdUrl);
 
-        // Assert that the location exists
         assertTrue(exists);
     }
 
@@ -55,13 +52,9 @@ public class LocationRepositoryTest {
     void testExistsByIdUrl_WhenNotExists() {
         String nonExistingIdUrl = "non-existing-id-url";
 
-        // Mock behavior of locationRepository.existsByIdUrl
         when(locationRepository.existsByIdUrl(nonExistingIdUrl)).thenReturn(false);
 
-        // Call the repository method
         boolean exists = locationRepository.existsByIdUrl(nonExistingIdUrl);
-
-        // Assert that the location does not exist
         assertFalse(exists);
     }
 
