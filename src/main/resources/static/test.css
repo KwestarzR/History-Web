@@ -1,0 +1,143 @@
+/* custom.css */
+
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #001f3f;
+    color: #ffffff;
+}
+
+.content {
+    background-color: #1a1a1a; /* Very dark gray, closer to black */
+    color: #ffffff; /* Ensure text color is light */
+    text-align: center;
+    width: 80%;
+    padding: 1%;
+    margin: auto;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+#controls {
+    margin: 10px;
+    color: #ffffff; /* Light text color */
+}
+
+button {
+    background-color: #333333; /* Dark button background */
+    color: #ffffff; /* Light text color */
+    border: 1px solid #444444; /* Dark border */
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #555555; /* Slightly lighter on hover */
+}
+
+#map {
+    height: 730px;
+    width: 100%;
+    border: 1px solid #444444; /* Dark border */
+}
+
+#map-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+#map-info table {
+    border-collapse: collapse;
+    height: 300px;
+    width: 100%;
+    table-layout: fixed;
+    background-color: #1a1a1a;
+}
+
+#map-info td {
+    padding: 8px;
+    border: 1px solid #444444;
+    color: #ffffff;
+    border-collapse: collapse;
+}
+
+#map-info .label-column {
+    width: 20%;
+}
+
+#map-info .value-column {
+    width: 40%;
+}
+
+#map-info .profile-image-container {
+    width: auto;
+    max-width: 60%;
+    height: auto;
+    max-height: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+#shortDesc {
+    width: auto;
+    height: 3em;
+    text-align: center;
+}
+
+/*#fullDesc {*/
+/*    width: auto;*/
+/*    height: 8em;*/
+/*    text-align: center;*/
+/*}*/
+
+#profileImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.modal-dialog {
+    max-width: 190%; /* Adjust the max-width to make it larger */
+    width: 80%;
+    height: 80vh; /* Adjust height as needed */
+}
+
+.modal-body {
+    height: 80%;
+    overflow-y: auto; /* Add scroll if content overflows */
+    background-color: #1a1a1a; /* Dark background for the body */
+    color: #ffffff; /* Light text color */
+}
+
+.modal-content {
+    background-color: #333333; /* Dark background for the modal */
+    color: #ffffff; /* Light text color */
+    border-radius: 10px;
+}
+
+.modal-header, .modal-footer {
+    border-bottom: 1px solid #444444; /* Dark border for header and footer */
+}
+
+.custom-modal-header .close {
+    color: #ffffff; /* Light color for close button */
+}
+
+@media only screen and (max-width: 768px) {
+    .content {
+        width: 100%;
+        margin-top: 0;
+    }
+}
+

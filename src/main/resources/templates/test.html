@@ -1,44 +1,44 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="pl" >
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>His Web App - Mapa</title>
-    <link rel="stylesheet" type="text/css" th:href="@{/styles.css}">
-    <link rel="icon" type="image/x-icon" sizes="any" href="/icon/favicon.ico?v=M44lzPylqQ">
-    <link rel="apple-touch-icon" type="image/png" href="/icon/apple-touch-icon.png">
-    <script th:src="@{/webjars/jquery/3.6.0/jquery.min.js}"></script>
-    <script th:src="@{/js/test.js}"></script>
-<body onload="initTest()">
-<div class="content">
-    <h1>Welcome to Simple Thymeleaf Test Page</h1>
-    <p>This is a basic example of using Thymeleaf.</p>
-    <div id="map-info">
-        <table>
-            <tr>
-                <td class="label-column">Title:</td>
-                <td class="value-column"><input type="text" id="title" value="N / A"></td>
-                <td class="profile-image-container" rowspan="4">
-                    <!--                    <img id="profileImage" src="" alt="Location Profile Image">-->
-                    TEST
-                </td>
-            </tr>
-            </tr>
-            <tr>
-                <td class="label-column">Latitude:</td>
-                <td class="value-column"><input type="text" id="lat" value="N / A"></td>
-            </tr>
-            <tr>
-                <td class="label-column">Longitude:</td>
-                <td class="value-column"><input type="text" id="lng" value="N / A"></td>
-            </tr>
-            <tr>
-                <td class="label-column">Short Description:</td>
-                <td class="value-column"><input type="text" id="shortDesc" value="N / A"></td>
-            </tr>
-        </table>
-    </div>
-    <button id="testButton">Test</button>
+    <title>Thymeleaf Modal Example</title>
+    <link th:href="@{/webjars/bootstrap/4.5.2/css/bootstrap.min.css}" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" th:href="@{/test.css}">
+</head>
+<body>
+
+<div class="container content">
+    <h2 id="controls">Thymeleaf Modal Example</h2>
+    <button type="button" class="btn btn-primary" id="openModalBtn">Open Modal</button>
 </div>
+
+<!-- The Modal -->
+<div class="modal" id="myModal">
+    <div class="modal-dialog">
+        <div class="modal-content custom-modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">Modal Heading</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <!-- Modal body -->
+            <div class="modal-body">
+                test
+            </div>
+
+            <!-- Modal footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" id="closeModalBtn">Close Modal</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/webjars/jquery/3.6.0/jquery.min.js}"></script>
+<script th:src="@{/webjars/bootstrap/4.5.2/js/bootstrap.min.js}"></script>
+<script th:src="@{/js/test.js}"></script>
 </body>
 </html>
