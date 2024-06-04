@@ -3,20 +3,22 @@ document.addEventListener("DOMContentLoaded", function() {
     var closeModalBtn = document.getElementById("closeModalBtn");
     var myModal = document.getElementById("myModal");
     var profileImageSelection = document.getElementById("profileImageSelection");
+    var imagePickerContainer = document.getElementById("imagePickerContainer");
     var imageContainer = document.getElementById("imageContainer");
     var prevPageBtn = document.getElementById("prevPageBtn");
     var nextPageBtn = document.getElementById("nextPageBtn");
     var addImageBtn = document.getElementById("addImageBtn");
+    var locationForm = document.getElementById("locationForm");
 
     var imageIds = [];
     var currentPage = 0;
     const imagesPerPage = 2;
+    var selectedImageId = null;
 
     function fetchImageIds() {
         $.getJSON('/api/images/ids', function(data) {
             imageIds = data;
             currentPage = 0; // Reset to first page whenever new IDs are fetched
-            displayImages();
             handlePagination();
         });
     }
@@ -36,6 +38,11 @@ document.addEventListener("DOMContentLoaded", function() {
         var img = document.createElement('img');
         img.src = `/api/images/${id}`;
         img.className = 'image-item';
+        img.dataset.id = id;
+        img.addEventListener('click', function() {
+            selectedImageId = id;
+            imagePickerContainer.style.display = 'none';
+        });
         imageContainer.appendChild(img);
     }
 
@@ -54,7 +61,7 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 
     profileImageSelection.addEventListener("click", function() {
-        // Trigger fetching and displaying of images
+        imagePickerContainer.style.display = 'flex';
         displayImages();
         handlePagination();
     });
@@ -77,5 +84,32 @@ document.addEventListener("DOMContentLoaded", function() {
 
     addImageBtn.addEventListener("click", function() {
         // Add image functionality goes here
+    });
+
+    locationForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        var formData = new FormData(locationForm);
+        var formObject = {};
+
+        formData.forEach(function(value, key) {
+            formObject[key] = value;
+        });
+
+        formObject.profileImageId = selectedImageId;
+        formObject.imageGallery = null;
+
+        $.ajax({
+            url: locationForm.action,
+            type: locationForm.method,
+            contentType: "application/json",
+            data: JSON.stringify(formObject),
+            success: function(response) {
+                console.log("Form submitted successfully:", response);
+            },
+            error: function(error) {
+                console.error("Error submitting form:", error);
+            }
+        });
     });
 });

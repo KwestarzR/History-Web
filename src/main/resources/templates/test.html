@@ -29,28 +29,28 @@
                     <!-- Form Column -->
                     <div class="modal-form">
                         <form id="locationForm" method="POST" action="/api/locations/save">
-                            <label for="idUrlForm">URL:</label>
-                            <input type="text" id="idUrlForm" name="idUrlForm" required>
+                            <label for="idUrl">URL:</label>
+                            <input type="text" id="idUrl" name="idUrl" required>
                             <br>
 
-                            <label for="titleForm">Title:</label>
-                            <input type="text" id="titleForm" name="titleForm" required>
+                            <label for="title">Title:</label>
+                            <input type="text" id="title" name="title" required>
                             <br>
 
-                            <label for="latitudeForm">Latitude</label>
-                            <input type="text" id="latitudeForm" name="latitudeForm" required>
+                            <label for="latitude">Latitude</label>
+                            <input type="text" id="latitude" name="latitude" required>
                             <br>
 
-                            <label for="longitudeForm">Longitude</label>
-                            <input type="text" id="longitudeForm" name="longitudeForm" required>
+                            <label for="longitude">Longitude</label>
+                            <input type="text" id="longitude" name="longitude" required>
                             <br>
 
-                            <label for="shortDescriptionForm">Short Description:</label>
-                            <textarea id="shortDescriptionForm" name="shortDescription" required></textarea>
+                            <label for="shortDescription">Short Description:</label>
+                            <textarea id="shortDescription" name="shortDescription" required></textarea>
                             <br>
 
-                            <label for="fullDescriptionForm">Full Description:</label>
-                            <textarea id="fullDescriptionForm" name="fullDescription" required></textarea>
+                            <label for="fullDescription">Full Description:</label>
+                            <textarea id="fullDescription" name="fullDescription" required></textarea>
                             <br>
 
                             <label for="profileImageSelection">Location Profile Image:</label>
@@ -62,7 +62,7 @@
                         </form>
                     </div>
                     <!-- Image Picker Column -->
-                    <div class="modal-image-picker">
+                    <div class="modal-image-picker" id="imagePickerContainer" style="display:none;">
                         <div id="imageContainer"></div>
                         <div class="pagination-buttons">
                             <button type="button" id="prevPageBtn" class="btn btn-secondary">Previous Page</button>
