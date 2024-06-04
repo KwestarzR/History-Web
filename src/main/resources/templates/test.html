@@ -15,7 +15,7 @@
 <!-- The Modal -->
 <div class="modal" id="myModal">
     <div class="modal-dialog">
-        <div class="modal-content custom-modal-content">
+        <div class="modal-content">
 
             <!-- Modal Header -->
             <div class="modal-header">
@@ -25,7 +25,52 @@
 
             <!-- Modal body -->
             <div class="modal-body">
-                test
+                <div class="modal-body-content">
+                    <!-- Form Column -->
+                    <div class="modal-form">
+                        <form id="locationForm" method="POST" action="/api/locations/save">
+                            <label for="idUrlForm">URL:</label>
+                            <input type="text" id="idUrlForm" name="idUrlForm" required>
+                            <br>
+
+                            <label for="titleForm">Title:</label>
+                            <input type="text" id="titleForm" name="titleForm" required>
+                            <br>
+
+                            <label for="latitudeForm">Latitude</label>
+                            <input type="text" id="latitudeForm" name="latitudeForm" required>
+                            <br>
+
+                            <label for="longitudeForm">Longitude</label>
+                            <input type="text" id="longitudeForm" name="longitudeForm" required>
+                            <br>
+
+                            <label for="shortDescriptionForm">Short Description:</label>
+                            <textarea id="shortDescriptionForm" name="shortDescription" required></textarea>
+                            <br>
+
+                            <label for="fullDescriptionForm">Full Description:</label>
+                            <textarea id="fullDescriptionForm" name="fullDescription" required></textarea>
+                            <br>
+
+                            <label for="profileImageSelection">Location Profile Image:</label>
+                            <button type="button" id="profileImageSelection">Select Image</button>
+                            <div id="profileImageSelectionContainer"></div>
+                            <br>
+
+                            <button type="submit">Send Data</button>
+                        </form>
+                    </div>
+                    <!-- Image Picker Column -->
+                    <div class="modal-image-picker">
+                        <div id="imageContainer"></div>
+                        <div class="pagination-buttons">
+                            <button type="button" id="prevPageBtn" class="btn btn-secondary">Previous Page</button>
+                            <button type="button" id="addImageBtn" class="btn btn-success">Add Image</button>
+                            <button type="button" id="nextPageBtn" class="btn btn-secondary">Next Page</button>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Modal footer -->
