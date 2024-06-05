@@ -17,8 +17,10 @@ let currentPage = 0;
 const imagesPerPage = 2;
 let selectedImageId = null;
 
-function initMap() {
+let directionsService;
+let directionsRenderer;
 
+function initMap() {
     const mapOptions = {
         center: {lat: 52.4064, lng: 16.9252},
         zoom: 13,
@@ -109,6 +111,10 @@ function initMap() {
 
     map = new google.maps.Map(document.getElementById('map'), mapOptions);
 
+    directionsService = new google.maps.DirectionsService();
+    directionsRenderer = new google.maps.DirectionsRenderer();
+    directionsRenderer.setMap(map);
+
     fetch('/api/locations')
         .then(response => response.json())
         .then(locations => {
@@ -139,8 +145,6 @@ function initMap() {
 
     setLocationButtonToNormal();
     setModalButtons();
-
-
 }
 
 function putMarkersOnMap(locations) {
@@ -165,7 +169,7 @@ function putSingleMarkerOnMap(location) {
 
 function markerClickHandler(location) {
     printTable(location.title, location.latitude, location.longitude, location.shortDescription);
-    fetchProfileImage(location.idUrl)
+    fetchProfileImage(location.idUrl);
 }
 
 function printTable(title, lat, lng, shortDescription) {
@@ -180,7 +184,7 @@ function fetchProfileImage(idUrl) {
         .then(response => {
             if(!response.ok) {
                 if (response.status == 404) {
-                    throw new Error('Profile image not found')
+                    throw new Error('Profile image not found');
                 }
                 else {
                     throw new Error('Failed to fetch profile image');
@@ -202,13 +206,15 @@ function fetchProfileImage(idUrl) {
                 alert('Error fetching profile image');
                 document.getElementById('profileImage').setAttribute('src', '');
             }
-        })
+        });
 }
 
 function mapClickerHandler(event) {
     putSaveMarker(event.latLng);
+    if (markers.length > 0) {
+        calculateShortestPath();
+    }
 }
-
 
 function putSaveMarkerFromTextbox() {
     let lat = parseFloat(document.getElementById('lat').value);
@@ -216,7 +222,12 @@ function putSaveMarkerFromTextbox() {
     if (isNaN(lat) || isNaN(lng)) {
         console.log("Invalid coordinates");
     }
-    else putSaveMarker(new google.maps.LatLng(lat, lng));
+    else {
+        putSaveMarker(new google.maps.LatLng(lat, lng));
+        if (markers.length > 0) {
+            calculateShortestPath();
+        }
+    }
 }
 
 function putSaveMarker(location) {
@@ -242,7 +253,7 @@ function saveMarkerClickHandler(location) {
     document.getElementById('profileImage').setAttribute('src', '');
 }
 
-function locationFormHandler() {
+function locationFormHandler(event) {
     event.preventDefault();
 
     if (!validateForm()) {
@@ -275,6 +286,7 @@ function locationFormHandler() {
                 idUrl: formObject.idUrl
             };
             putSingleMarkerOnMap(newLocation);
+            calculateShortestPath();
         },
         error: function(xhr, status, error) {
             console.error("Error submitting form:", error);
@@ -406,6 +418,31 @@ function fetchImage(id) {
     imageContainer.appendChild(img);
 }
 
+function calculateShortestPath() {
+    let shortestDistance = Infinity;
+    let shortestRoute = null;
 
+    markers.forEach(marker => {
+        const request = {
+            origin: saveMarker.getPosition(),
+            destination: marker.getPosition(),
+            travelMode: google.maps.TravelMode.DRIVING
+        };
 
+        directionsService.route(request, (result, status) => {
+            if (status === google.maps.DirectionsStatus.OK) {
+                const distance = result.routes[0].legs[0].distance.value;
+                if (distance < shortestDistance) {
+                    shortestDistance = distance;
+                    shortestRoute = result;
+                }
 
+                if (marker === markers[markers.length - 1]) {
+                    directionsRenderer.setDirections(shortestRoute);
+                }
+            } else {
+                console.error('Directions request failed due to ' + status);
+            }
+        });
+    });
+}
