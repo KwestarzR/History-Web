@@ -419,30 +419,43 @@ function fetchImage(id) {
 }
 
 function calculateShortestPath() {
-    let shortestDistance = Infinity;
-    let shortestRoute = null;
+    let promises = markers.map(marker => {
+        return new Promise((resolve, reject) => {
+            const request = {
+                origin: saveMarker.getPosition(),
+                destination: marker.getPosition(),
+                travelMode: google.maps.TravelMode.DRIVING
+            };
 
-    markers.forEach(marker => {
-        const request = {
-            origin: saveMarker.getPosition(),
-            destination: marker.getPosition(),
-            travelMode: google.maps.TravelMode.DRIVING
-        };
-
-        directionsService.route(request, (result, status) => {
-            if (status === google.maps.DirectionsStatus.OK) {
-                const distance = result.routes[0].legs[0].distance.value;
-                if (distance < shortestDistance) {
-                    shortestDistance = distance;
-                    shortestRoute = result;
+            directionsService.route(request, (result, status) => {
+                if (status === google.maps.DirectionsStatus.OK) {
+                    const distance = result.routes[0].legs[0].distance.value;
+                    resolve({ result, distance });
+                } else {
+                    reject(status);
                 }
-
-                if (marker === markers[markers.length - 1]) {
-                    directionsRenderer.setDirections(shortestRoute);
-                }
-            } else {
-                console.error('Directions request failed due to ' + status);
-            }
+            });
         });
     });
+
+    Promise.all(promises)
+        .then(results => {
+            let shortestDistance = Infinity;
+            let shortestRoute = null;
+
+            results.forEach(route => {
+                if (route.distance < shortestDistance) {
+                    shortestDistance = route.distance;
+                    shortestRoute = route.result;
+                }
+            });
+
+            if (shortestRoute) {
+                directionsRenderer.setDirections(shortestRoute);
+            }
+        })
+        .catch(error => {
+            console.error('Error calculating directions:', error);
+        });
 }
+
