@@ -5,13 +5,13 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: #001f3f; /* Dark blue background */
-    color: #ffffff; /* Light text color */
+    background-color: #001f3f;
+    color: #ffffff;
 }
 
 .content {
-    background-color: #1a1a1a; /* Very dark gray, closer to black */
-    color: #ffffff; /* Ensure text color is light */
+    background-color: #1a1a1a;
+    color: #ffffff;
     text-align: center;
     width: 80%;
     padding: 1%;
@@ -26,26 +26,25 @@ body {
 
 #controls {
     margin: 10px;
-    color: #ffffff; /* Light text color */
+    color: #ffffff;
 }
 
 button {
-    background-color: #333333; /* Dark button background */
-    color: #ffffff; /* Light text color */
-    border: 1px solid #444444; /* Dark border */
+    background-color: #333333;
+    color: #ffffff;
+    border: 1px solid #444444;
     padding: 10px 20px;
     cursor: pointer;
 }
 
 button:hover {
-    background-color: #555555; /* Slightly lighter on hover */
+    background-color: #555555;
 }
-
 
 #map {
     height: 730px;
     width: 100%;
-    border: 1px solid #444444; /* Dark border */
+    border: 1px solid #444444;
 }
 
 #map-info {
@@ -89,7 +88,7 @@ button:hover {
 }
 
 #shortDesc {
-    width: 80%;
+    width: 90%;
     height: 3em;
     text-align: center;
 }
@@ -100,15 +99,75 @@ button:hover {
     object-fit: contain;
 }
 
-/*.info-box {*/
-/*    display: inline-block;*/
-/*    margin-right: 5px;*/
-/*    color: #ffffff; !* Light text color *!*/
-/*}*/
+.modal-dialog {
+    max-width: 90%;
+    width: 80%;
+    height: 80vh;
+}
 
-/* Style for buttons */
+.modal-body {
+    height: 80%;
+    overflow-y: auto;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    text-align: center;
+}
 
+.modal-content {
+    background-color: #333333;
+    color: #ffffff;
+    border-radius: 10px;
+}
 
+.modal-header, .modal-footer {
+    border-bottom: 1px solid #444444;
+}
+
+.custom-modal-header .close {
+    color: #ffffff;
+}
+
+.modal-body-content {
+    display: flex; /* Enable flexbox for the content container */
+    flex-direction: row; /* Ensure content is side by side */
+    justify-content: space-between; /* Add space between form and image picker */
+}
+
+.modal-form {
+    flex: 1;
+    padding: 1rem;
+    box-sizing: border-box;
+    border-right: 1px solid #444444; /* Add a border for separation */
+}
+
+.modal-image-picker {
+    flex: 1;
+    padding: 1rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#imageContainer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.image-item {
+    max-width: 100%;
+    max-height: 150px;
+    object-fit: cover;
+}
+
+.pagination-buttons {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
 
 @media only screen and (max-width: 768px) {
     .content {
@@ -116,3 +175,4 @@ button:hover {
         margin-top: 0;
     }
 }
+

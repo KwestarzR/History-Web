@@ -1,7 +1,21 @@
 let map;
 let saveMarker = null;
 let markers = [];
-let saveButton = null;
+let locationButton = null;
+let closeModalBtn = null;
+let locationModal = null;
+let profileImageSelection = null;
+let imagePickerContainer = null;
+let imageContainer = null;
+let prevPageBtn = null;
+let nextPageBtn = null;
+let addImageBtn = null;
+let locationForm = null;
+
+let imageIds = [];
+let currentPage = 0;
+const imagesPerPage = 2;
+let selectedImageId = null;
 
 function initMap() {
 
@@ -105,118 +119,48 @@ function initMap() {
             alert('Error fetching locations');
         })
 
+    locationButton = document.getElementById('locationButton');
+    closeModalBtn = document.getElementById("closeModalBtn");
+    locationModal = document.getElementById("locationModal");
+    profileImageSelection = document.getElementById("profileImageSelection");
+    imagePickerContainer = document.getElementById("imagePickerContainer");
+    imageContainer = document.getElementById("imageContainer");
+    prevPageBtn = document.getElementById("prevPageBtn");
+    nextPageBtn = document.getElementById("nextPageBtn");
+    addImageBtn = document.getElementById("addImageBtn");
+    locationForm = document.getElementById("locationForm");
+
+    map.addListener('click', mapClickerHandler);
+    locationForm.addEventListener("submit", locationFormHandler);
 
     document.getElementById('modeSwitch').addEventListener('change', modeSwitchHandler);
-    saveButton = document.getElementById('saveButton');
+    document.getElementById('lat').addEventListener('input', putSaveMarkerFromTextbox);
+    document.getElementById('lng').addEventListener('input', putSaveMarkerFromTextbox);
+
+    setLocationButtonToNormal();
+    setModalButtons();
+
+
 }
 
 function putMarkersOnMap(locations) {
     locations.forEach(function(location) {
-        const marker = new google.maps.Marker({
-            position: { lat: location.latitude, lng: location.longitude },
-            map: map,
-            title: location.title
-        });
-
-        marker.addListener('click', function() {
-            markerClickHandler(location);
-        });
-        markers.push(marker);
-
+        putSingleMarkerOnMap(location);
     });
 }
 
-function modeSwitchHandler() {
-    if (document.getElementById('modeSwitch').value === 'enabled') {
-        enableSavingLocations();
-    }
-    else disableSavingLocations();
-}
+function putSingleMarkerOnMap(location) {
+    const marker = new google.maps.Marker({
+        position: { lat: location.latitude, lng: location.longitude },
+        map: map,
+        title: location.title
+    });
 
-function enableSavingLocations() {
-    map.addListener('click', mapClickerHandler);
-    saveButton.addEventListener('click', saveLocation);
-    if (saveMarker) {
-        saveMarker.setMap(map);
-        let location = saveMarker.getPosition();
-        printTable("New Location", location.lat(), location.lng(), "Waiting for input");
-    }
-    else printTable("New Location", "Waiting for input", "Waiting for input", "Waiting for input");
+    marker.addListener('click', function() {
+        markerClickHandler(location);
+    });
 
-    document.getElementById('lat').addEventListener('input', putSaveMarkerFromTextbox);
-    document.getElementById('lng').addEventListener('input', putSaveMarkerFromTextbox);
-}
-
-function disableSavingLocations() {
-    google.maps.event.clearListeners(map, 'click');
-    saveButton.removeEventListener('click', saveLocation);
-    if (saveMarker) saveMarker.setMap(null);
-
-    document.getElementById('lat').removeEventListener('input', putSaveMarkerFromTextbox);
-    document.getElementById('lng').removeEventListener('input', putSaveMarkerFromTextbox);
-    printTable("N / A", "N / A", "N / A", "N / A");
-}
-
-function mapClickerHandler(event) {
-    putSaveMarker(event.latLng);
-}
-
-
-function putSaveMarkerFromTextbox() {
-    let lat = parseFloat(document.getElementById('lat').value);
-    let lng = parseFloat(document.getElementById('lng').value);
-    if (isNaN(lat) || isNaN(lng)) {
-        console.log("Invalid coordinates");
-    }
-    else putSaveMarker(new google.maps.event.LatLng(lat, lng));
-}
-
-function putSaveMarker(location) {
-    if (saveMarker) {
-        saveMarker.setPosition(location);
-    }
-    else {
-        saveMarker = new google.maps.Marker({
-            position: location,
-            map: map
-        });
-    }
-
-    printTable("New Location", location.lat(), location.lng(), "Waiting for input");
-}
-
-
-function saveLocation() {
-    if (saveMarker) {
-        const location = saveMarker.getPosition();
-        const jsonData = createJsonData(location);
-        $.ajax({
-            url: '/api/locations/save',
-            type: 'POST',
-            contentType: 'application/json',
-            data: JSON.stringify(jsonData),
-            success: function (response) {
-                alert('Location saved successfully!');
-            },
-            error: function (error) {
-                console.error('Error:', error);
-                alert("Error saving location");
-            }
-        });
-    }
-}
-
-function createJsonData(location) {
-    return {
-        idUrl: "test",
-        title: "Test title",
-        latitude: location.lat(),
-        longitude: location.lng(),
-        shortDescription: null,
-        fullDescription: null,
-        profileImage: null,
-        imageGallery: null
-    };
+    markers.push(marker);
 }
 
 function markerClickHandler(location) {
@@ -225,7 +169,7 @@ function markerClickHandler(location) {
 }
 
 function printTable(title, lat, lng, shortDescription) {
-    document.getElementById('title').value = title;
+    document.getElementById('tableTitle').value = title;
     document.getElementById('lat').value = lat;
     document.getElementById('lng').value = lng;
     document.getElementById('shortDesc').value = shortDescription;
@@ -260,3 +204,208 @@ function fetchProfileImage(idUrl) {
             }
         })
 }
+
+function mapClickerHandler(event) {
+    putSaveMarker(event.latLng);
+}
+
+
+function putSaveMarkerFromTextbox() {
+    let lat = parseFloat(document.getElementById('lat').value);
+    let lng = parseFloat(document.getElementById('lng').value);
+    if (isNaN(lat) || isNaN(lng)) {
+        console.log("Invalid coordinates");
+    }
+    else putSaveMarker(new google.maps.LatLng(lat, lng));
+}
+
+function putSaveMarker(location) {
+    if (saveMarker) {
+        saveMarker.setPosition(location);
+        document.getElementById('profileImage').setAttribute('src', '');
+    }
+    else {
+        saveMarker = new google.maps.Marker({
+            position: location,
+            map: map
+        });
+        saveMarker.addListener('click', function() {
+            saveMarkerClickHandler(location);
+        });
+    }
+
+    printTable("User Location", location.lat(), location.lng(), "");
+}
+
+function saveMarkerClickHandler(location) {
+    printTable("User Location", location.lat(), location.lng(), "");
+    document.getElementById('profileImage').setAttribute('src', '');
+}
+
+function locationFormHandler() {
+    event.preventDefault();
+
+    if (!validateForm()) {
+        return;
+    }
+
+    let formData = new FormData(locationForm);
+    let formObject = {};
+
+    formData.forEach(function(value, key) {
+        formObject[key] = value;
+    });
+
+    formObject.profileImageId = selectedImageId;
+    formObject.imageGallery = null;
+
+    $.ajax({
+        url: locationForm.action,
+        type: locationForm.method,
+        contentType: "application/json",
+        data: JSON.stringify(formObject),
+        success: function(response) {
+            console.log("Form submitted successfully:", response);
+            $(locationModal).modal('hide');
+            let newLocation = {
+                latitude: parseFloat(formObject.latitude),
+                longitude: parseFloat(formObject.longitude),
+                title: formObject.title,
+                shortDescription: formObject.shortDescription,
+                idUrl: formObject.idUrl
+            };
+            putSingleMarkerOnMap(newLocation);
+        },
+        error: function(xhr, status, error) {
+            console.error("Error submitting form:", error);
+            if (xhr.status === 409) {
+                alert("URL already exists. Please use a different URL.");
+            } else {
+                alert("Failed to save data. Please try again.");
+            }
+        }
+    });
+}
+
+function validateForm() {
+    let idUrl = locationForm.querySelector('#idUrl').value;
+    let latitude = locationForm.querySelector('#latitude').value;
+    let longitude = locationForm.querySelector('#longitude').value;
+
+    if (!/^[a-z0-9_-]+$/.test(idUrl)) {
+        alert("URL must contain only lowercase letters, numbers, '-' and '_' characters.");
+        return false;
+    }
+
+    if (isNaN(latitude) || isNaN(longitude)) {
+        alert("Latitude and Longitude must be numeric values.");
+        return false;
+    }
+
+    return true;
+}
+
+function modeSwitchHandler() {
+    if (document.getElementById('modeSwitch').value === 'enabled') {
+        locationButton.textContent = "Dodaj Lokalizację";
+        locationButton.addEventListener('click', openSaveLocationModal);
+    }
+    else {
+        locationButton.removeEventListener('click', openSaveLocationModal);
+        setLocationButtonToNormal();
+    }
+    if (!saveMarker) printTable("User Location", "Waiting for input", "Waiting for input", "");
+}
+
+function openSaveLocationModal() {
+    fetchImageIds();
+    $(locationModal).modal('show');
+    document.getElementById('idUrl').value = transformInputToIdUrl(document.getElementById('tableTitle').value);
+    document.getElementById('title').value = document.getElementById('tableTitle').value;
+    document.getElementById('latitude').value = document.getElementById('lat').value;
+    document.getElementById('longitude').value = document.getElementById('lng').value;
+    document.getElementById('shortDescription').value = document.getElementById('shortDesc').value;
+}
+
+function fetchImageIds() {
+    $.getJSON('/api/images/ids', function (data) {
+        imageIds = data;
+        currentPage = 0;
+        handlePagination();
+    });
+}
+
+function handlePagination() {
+    prevPageBtn.disabled = currentPage === 0;
+    nextPageBtn.disabled = (currentPage + 1) * imagesPerPage >= imageIds.length;
+}
+
+function transformInputToIdUrl(inputValue) {
+    let transformedValue = inputValue.toLowerCase().replace(/\s+/g, '-');
+    return  transformedValue.replace(/[^a-z0-9-_]/g, '');
+}
+
+function setLocationButtonToNormal() {
+    locationButton.textContent = "Prowadź mnie";
+}
+
+function setModalButtons() {
+    closeModalBtn.addEventListener("click", function() {
+        $(locationModal).modal('hide');
+    });
+
+    profileImageSelection.addEventListener("click", function() {
+        imagePickerContainer.style.display = 'flex';
+        imageHandler();
+    });
+
+    prevPageBtn.addEventListener("click", function() {
+        if (currentPage > 0) {
+            currentPage--;
+            imageHandler();
+        }
+    });
+
+    nextPageBtn.addEventListener("click", function() {
+        if ((currentPage + 1) * imagesPerPage < imageIds.length) {
+            currentPage++;
+            imageHandler();
+        }
+    });
+
+    addImageBtn.addEventListener("click", function() {
+        // Add image functionality goes here
+    });
+}
+
+function imageHandler() {
+    displayImages();
+    handlePagination();
+}
+
+function displayImages() {
+    imageContainer.innerHTML = '';
+    const start = currentPage * imagesPerPage;
+    const end = Math.min(start + imagesPerPage, imageIds.length);
+    const idsToDisplay = imageIds.slice(start, end);
+
+    idsToDisplay.forEach(id => {
+        fetchImage(id);
+    });
+}
+
+function fetchImage(id) {
+    let img = document.createElement('img');
+    img.src = `/api/images/${id}`;
+    img.className = 'image-item';
+    img.dataset.id = id;
+    img.addEventListener('click', function() {
+        selectedImageId = id;
+        imagePickerContainer.style.display = 'none';
+    });
+    imageContainer.appendChild(img);
+}
+
+
+
+
