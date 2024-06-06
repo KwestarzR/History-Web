@@ -164,7 +164,7 @@ function putSingleMarkerOnMap(location) {
         markerClickHandler(location);
     });
 
-    markers.push(marker);
+    markers.push({ marker, location });
 }
 
 function markerClickHandler(location) {
@@ -419,7 +419,7 @@ function fetchImage(id) {
 }
 
 function calculateShortestPath() {
-    let promises = markers.map(marker => {
+    let promises = markers.map(({ marker, location }) => {
         return new Promise((resolve, reject) => {
             const request = {
                 origin: saveMarker.getPosition(),
@@ -430,7 +430,7 @@ function calculateShortestPath() {
             directionsService.route(request, (result, status) => {
                 if (status === google.maps.DirectionsStatus.OK) {
                     const distance = result.routes[0].legs[0].distance.value;
-                    resolve({ result, distance });
+                    resolve({ result, distance, location });
                 } else {
                     reject(status);
                 }
@@ -442,16 +442,19 @@ function calculateShortestPath() {
         .then(results => {
             let shortestDistance = Infinity;
             let shortestRoute = null;
+            let shortestLocation = null;
 
             results.forEach(route => {
                 if (route.distance < shortestDistance) {
                     shortestDistance = route.distance;
                     shortestRoute = route.result;
+                    shortestLocation = route.location;
                 }
             });
 
-            if (shortestRoute) {
+            if (shortestRoute && shortestLocation) {
                 directionsRenderer.setDirections(shortestRoute);
+                markerClickHandler(shortestLocation); // Trigger marker click handler with the shortest location data
             }
         })
         .catch(error => {
