@@ -1,5 +1,6 @@
 package dev.pp.historyweb.api.location;
 
+import dev.pp.historyweb.api.location.dto.LocationMarkerDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

@@ -1,4 +1,4 @@
-package dev.pp.historyweb.api.location;
+package dev.pp.historyweb.api.location.dto;
 
 import lombok.Getter;
 import lombok.Setter;
