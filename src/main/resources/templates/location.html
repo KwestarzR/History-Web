@@ -3,16 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>His Web App - Location</title>
+    <title th:text="'His Web App - ' + ${location.title}">His Web App - Location</title>
     <link rel="stylesheet" type="text/css" th:href="@{/styles.css}">
     <link rel="icon" type="image/x-icon" sizes="any" href="/icon/favicon.ico?v=M44lzPylqQ">
     <link rel="apple-touch-icon" type="image/png" href="/icon/apple-touch-icon.png">
-<!--    <script th:src="@{/js/map.js}"></script>-->
+    <script th:inline="javascript">
+        let locationData = [[${location}]];
+    </script>
+    <script th:src="@{/js/location.js}"></script>
 </head>
-<body>
+<body onload="initMap(locationData)">
 <div class="content">
     <h1 th:text="${location.title}">Title</h1>
-    <p>Description: <span th:text="${location.fullDescription}">Description</span></p>
+    <img id="profileImage" src="" alt="Location Profile Image">
+    <p><span th:text="${location.fullDescription}">Brak opisu</span></p>
 </div>
 </body>
 </html>
