@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="pl" >
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,13 +10,20 @@
     <script th:inline="javascript">
         let locationData = [[${location}]];
     </script>
+    <script th:src="'https://maps.googleapis.com/maps/api/js?key=' + ${apiKey}" async defer></script>
     <script th:src="@{/js/location.js}"></script>
 </head>
-<body onload="initMap(locationData)">
+<body onload="initMiniMap(locationData)">
 <div class="content">
     <h1 th:text="${location.title}">Title</h1>
-    <img id="profileImage" src="" alt="Location Profile Image">
-    <p><span th:text="${location.fullDescription}">Brak opisu</span></p>
+    <div class="location-container">
+        <div id="miniMap" class="map"></div>
+        <div class="locationProfileImageContainer">
+            <img id="profileImage" src="" alt="">
+        </div>
+    </div>
+    <h2>Opis</h2>
+    <p th:utext="${location.fullDescription.replace('\n', '<br/>')}"></p>
 </div>
 </body>
 </html>

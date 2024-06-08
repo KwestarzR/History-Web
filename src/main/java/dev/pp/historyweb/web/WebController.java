@@ -27,6 +27,7 @@ public class WebController {
     @GetMapping("/locations/{idUrl}")
     public String getLocationSubpage(@PathVariable String idUrl, Model model) {
         LocationSubpageDto location = locationService.getLocationInfo(idUrl);
+        model.addAttribute("apiKey", apiKey);
         model.addAttribute("location", location);
         return "location";
     }

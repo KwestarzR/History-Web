@@ -96,7 +96,7 @@ button:hover {
 #profileImage {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
 }
 
 .modal-dialog {
@@ -169,10 +169,45 @@ button:hover {
     width: 100%;
 }
 
+.locationProfileImageContainer {
+    width: 600px; /* Adjust width as needed */
+    height: 400px; /* Adjust height as needed */
+    position: relative; /* Needed to position the image absolutely */
+    margin-left: auto; /* Align the container to the right */
+}
+
+.locationProfileImageContainer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image covers the container without stretching */
+    border-radius: 8px; /* Optional: add rounded corners */
+}
+
+.location-container {
+    display: flex;
+    justify-content: space-between; /* Ensure space between the elements */
+    align-items: center; /* Center the content vertically */
+    gap: 20px; /* Add space between map and image */
+}
+
+#miniMap {
+    width: 600px; /* Adjust width as needed */
+    height: 400px; /* Adjust height as needed */
+}
+
 @media only screen and (max-width: 768px) {
     .content {
         width: 100%;
         margin-top: 0;
     }
-}
 
+    .location-container {
+        flex-direction: column; /* Stack elements vertically on smaller screens */
+    }
+
+    #miniMap, .locationProfileImageContainer {
+        margin: 10px 0; /* Add margin between stacked elements */
+        width: 100%; /* Ensure full width on small screens */
+        height: auto; /* Adjust height automatically */
+    }
+}
