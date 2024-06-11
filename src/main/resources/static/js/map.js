@@ -2,6 +2,8 @@ let map;
 let saveMarker = null;
 let markers = [];
 let locationButton = null;
+let profileImage = null;
+let locationSelector = null;
 let closeModalBtn = null;
 let locationModal = null;
 let profileImageSelection = null;
@@ -126,6 +128,8 @@ function initMap() {
         })
 
     locationButton = document.getElementById('locationButton');
+    profileImage = document.getElementById('profileImage');
+    locationSelector = document.getElementById('locationSelector');
     closeModalBtn = document.getElementById("closeModalBtn");
     locationModal = document.getElementById("locationModal");
     profileImageSelection = document.getElementById("profileImageSelection");
@@ -144,6 +148,7 @@ function initMap() {
     document.getElementById('lng').addEventListener('input', putSaveMarkerFromTextbox);
 
     setLocationButtonToNormal();
+    setLocationSelectorToNormal();
     setModalButtons();
 }
 
@@ -170,6 +175,7 @@ function putSingleMarkerOnMap(location) {
 function markerClickHandler(location) {
     printTable(location.title, location.latitude, location.longitude, location.shortDescription);
     fetchProfileImage(location.idUrl);
+    setLocationSelectorToLocation(location);
 }
 
 function printTable(title, lat, lng, shortDescription) {
@@ -194,19 +200,39 @@ function fetchProfileImage(idUrl) {
         })
         .then(imageBlob => {
             const imageUrl = URL.createObjectURL(imageBlob);
-            document.getElementById('profileImage').setAttribute('src', imageUrl);
+            profileImage.setAttribute('src', imageUrl);
         })
         .catch(error => {
             if (error.message === 'Profile image not found'){
-                document.getElementById('profileImage').setAttribute('src', '');
+                profileImage.setAttribute('src', '');
                 alert('Profile image not found');
             }
             else {
                 console.error('Error fetching profile image:', error);
                 alert('Error fetching profile image');
-                document.getElementById('profileImage').setAttribute('src', '');
+                profileImage.setAttribute('src', '');
             }
         });
+}
+
+function setLocationSelectorToNormal() {
+    locationSelector.removeEventListener('click', locationSelectorHandler);
+    locationSelector.textContent = "Wybierz lokalizację";
+    alert("Najpierw wybierz lokalizację");
+}
+
+function setLocationSelectorToLocation(location) {
+    // Remove the previous event listener (if any) and add a new one
+    locationSelector.replaceWith(locationSelector.cloneNode(true));
+    locationSelector = document.getElementById('locationSelector');
+
+    locationSelector.textContent = "Wyświetl " + location.title;
+    locationSelector.addEventListener('click', () => locationSelectorHandler(location.idUrl));
+}
+
+
+function locationSelectorHandler(idUrl) {
+    window.location.href = '/locations/' + idUrl;
 }
 
 function mapClickerHandler(event) {
@@ -214,6 +240,7 @@ function mapClickerHandler(event) {
     if (markers.length > 0) {
         calculateShortestPath();
     }
+    setLocationSelectorToNormal();
 }
 
 function putSaveMarkerFromTextbox() {
@@ -233,7 +260,7 @@ function putSaveMarkerFromTextbox() {
 function putSaveMarker(location) {
     if (saveMarker) {
         saveMarker.setPosition(location);
-        document.getElementById('profileImage').setAttribute('src', '');
+        profileImage.setAttribute('src', '');
     }
     else {
         saveMarker = new google.maps.Marker({
@@ -250,8 +277,10 @@ function putSaveMarker(location) {
 
 function saveMarkerClickHandler(location) {
     printTable("User Location", location.lat(), location.lng(), "");
-    document.getElementById('profileImage').setAttribute('src', '');
+    profileImage.setAttribute('src', '');
+    setLocationSelectorToNormal();
 }
+
 
 function locationFormHandler(event) {
     event.preventDefault();
