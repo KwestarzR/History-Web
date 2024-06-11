@@ -20,6 +20,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.nio.file.Files;
@@ -173,22 +174,28 @@ public class ImageServiceImplTest {
     }
 
     @Test
-    void testSaveImage_FileAlreadyExists() throws IOException, IllegalAccessException {
-        image.setName(validImageName);
-        FieldUtils.writeField(imageServiceImpl, "imagesLocation", imagesLocation, true);
+    void testSaveImage_FileAlreadyExists() throws IOException, NoSuchFieldException, IllegalAccessException {
 
+        when(imageRepository.save(any(Image.class))).thenAnswer(invocation -> {
+            Image savedImage = invocation.getArgument(0);
+            savedImage.setId(imageId);
+            return savedImage;
+        });
 
-        byte[] content = Files.readAllBytes(Paths.get(imagesLocation + "/" + validImageName));
+        Field field = ImageServiceImpl.class.getDeclaredField("imagesLocation");
+        field.setAccessible(true);
+        field.set(imageServiceImpl, imagesLocation);
+
+        byte[] content = "Test content".getBytes();
         MockMultipartFile mockMultipartFile = new MockMultipartFile(
-                "file", validImageName, image.getMediaType().toString(), content);
+                "file", validImageName, MediaType.IMAGE_JPEG_VALUE, content);
 
-        ResponseStatusException exception = assertThrows(ResponseStatusException.class,
-                () -> imageServiceImpl.saveImage(mockMultipartFile));
-        assertEquals(HttpStatus.CONFLICT, exception.getStatusCode());
-        assertEquals("File already exists: " + validImageName, exception.getReason());
+        Image savedImage = imageServiceImpl.saveImage(mockMultipartFile);
 
+        assertNotNull(savedImage);
+        assertNotEquals(validImageName, savedImage.getName());
+        verify(imageRepository, times(1)).save(any(Image.class));
     }
-
 
 
 }

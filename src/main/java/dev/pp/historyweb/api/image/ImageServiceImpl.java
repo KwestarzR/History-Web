@@ -1,5 +1,6 @@
 package dev.pp.historyweb.api.image;
 
+import org.apache.commons.io.FilenameUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
@@ -79,16 +80,23 @@ public class ImageServiceImpl implements ImageService {
 
     @Override
     public Image saveImage(MultipartFile file) throws IOException {
-        String fileName = StringUtils.cleanPath(Objects.requireNonNull(file.getOriginalFilename()));
+        String originalFileName = StringUtils.cleanPath(Objects.requireNonNull(file.getOriginalFilename()));
         MediaType mediaType = MediaType.parseMediaType(Objects.requireNonNull(file.getContentType()));
 
-        if (fileName.isEmpty() || fileName.contains("..")) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid image file name: " + fileName);
+        if (originalFileName.isEmpty() || originalFileName.contains("..")) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid image file name: " + originalFileName);
         }
 
+        String fileName = originalFileName;
         Path targetLocation = Paths.get(imagesLocation).resolve(fileName);
-        if (Files.exists(targetLocation)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "File already exists: " + fileName);
+
+        int count = 0;
+        while (Files.exists(targetLocation)) {
+            String baseName = FilenameUtils.getBaseName(originalFileName);
+            String extension = FilenameUtils.getExtension(originalFileName);
+            fileName = baseName + "_" + System.currentTimeMillis() + "_" + count + "." + extension;
+            targetLocation = Paths.get(imagesLocation).resolve(fileName);
+            count++;
         }
 
         Image image = new Image(fileName, mediaType);
