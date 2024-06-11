@@ -12,6 +12,7 @@ let imageContainer = null;
 let prevPageBtn = null;
 let nextPageBtn = null;
 let addImageBtn = null;
+let imageUploadInput = null;
 let locationForm = null;
 
 let imageIds = [];
@@ -138,6 +139,7 @@ function initMap() {
     prevPageBtn = document.getElementById("prevPageBtn");
     nextPageBtn = document.getElementById("nextPageBtn");
     addImageBtn = document.getElementById("addImageBtn");
+    imageUploadInput = document.getElementById('imageUploadInput');
     locationForm = document.getElementById("locationForm");
 
     map.addListener('click', mapClickerHandler);
@@ -216,16 +218,27 @@ function fetchProfileImage(idUrl) {
 }
 
 function setLocationSelectorToNormal() {
-    locationSelector.removeEventListener('click', locationSelectorHandler);
+    // Clone the locationSelector element
+    const newLocationSelector = locationSelector.cloneNode(true);
+    // Replace the old locationSelector with the new one
+    locationSelector.parentNode.replaceChild(newLocationSelector, locationSelector);
+    // Update the reference to locationSelector
+    locationSelector = newLocationSelector;
+
+    // Update the text content and add the event listener
     locationSelector.textContent = "Wybierz lokalizację";
-    alert("Najpierw wybierz lokalizację");
+    locationSelector.addEventListener('click', () => alert("Najpierw wybierz lokalizację"));
 }
 
 function setLocationSelectorToLocation(location) {
-    // Remove the previous event listener (if any) and add a new one
-    locationSelector.replaceWith(locationSelector.cloneNode(true));
-    locationSelector = document.getElementById('locationSelector');
+    // Clone the locationSelector element
+    const newLocationSelector = locationSelector.cloneNode(true);
+    // Replace the old locationSelector with the new one
+    locationSelector.parentNode.replaceChild(newLocationSelector, locationSelector);
+    // Update the reference to locationSelector
+    locationSelector = newLocationSelector;
 
+    // Update the text content and add the event listener
     locationSelector.textContent = "Wyświetl " + location.title;
     locationSelector.addEventListener('click', () => locationSelectorHandler(location.idUrl));
 }
@@ -237,9 +250,6 @@ function locationSelectorHandler(idUrl) {
 
 function mapClickerHandler(event) {
     putSaveMarker(event.latLng);
-    if (markers.length > 0) {
-        calculateShortestPath();
-    }
     setLocationSelectorToNormal();
 }
 
@@ -348,8 +358,10 @@ function validateForm() {
 
 function modeSwitchHandler() {
     if (document.getElementById('modeSwitch').value === 'enabled') {
+        locationButton.removeEventListener('click', setLocationButtonToNormal);
         locationButton.textContent = "Dodaj Lokalizację";
         locationButton.addEventListener('click', openSaveLocationModal);
+        clearAllPaths();
     }
     else {
         locationButton.removeEventListener('click', openSaveLocationModal);
@@ -388,6 +400,11 @@ function transformInputToIdUrl(inputValue) {
 
 function setLocationButtonToNormal() {
     locationButton.textContent = "Prowadź mnie";
+    locationButton.addEventListener('click', function () {
+        if (markers.length > 0) {
+            calculateShortestPath();
+        }
+    });
 }
 
 function setModalButtons() {
@@ -414,9 +431,44 @@ function setModalButtons() {
         }
     });
 
-    addImageBtn.addEventListener("click", function() {
-        // Add image functionality goes here
+    addImageBtn.addEventListener("click", addImageBtnHandler);
+
+    document.getElementById('imageUploadInput').addEventListener('change', function(event) {
+        const file = event.target.files[0];
+        if (file) {
+            uploadImage(file);
+        }
     });
+}
+
+function addImageBtnHandler() {
+    const file = imageUploadInput.files[0];
+    if (!file) {
+        alert('Please select an image to upload.');
+        return;
+    }
+    const formData = new FormData();
+    formData.append('file', file);
+
+    fetch('/api/images/upload', {
+        method: 'POST',
+        body: formData,
+    })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Failed to upload image');
+            }
+            return response.json();
+        })
+        .then(data => {
+            alert('Image uploaded successfully!');
+            // Update your UI or handle the uploaded image data as needed
+            console.log('Uploaded image:', data);
+        })
+        .catch(error => {
+            console.error('Error uploading image:', error);
+            alert('Error uploading image');
+        });
 }
 
 function imageHandler() {
@@ -489,5 +541,11 @@ function calculateShortestPath() {
         .catch(error => {
             console.error('Error calculating directions:', error);
         });
+}
+
+function clearAllPaths() {
+    if (directionsRenderer) {
+        directionsRenderer.setDirections({routes: []});
+    }
 }
 
