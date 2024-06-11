@@ -22,6 +22,7 @@ let imageIds = [];
 let currentPage = 0;
 const imagesPerPage = 2;
 let selectedImageId = null;
+let imageElements = [];
 
 let directionsService;
 let directionsRenderer;
@@ -458,6 +459,25 @@ function setModalButtons() {
         }
     });
 
+    imageElements = Array.from(document.querySelectorAll('.image-item'));
+    imageElements.forEach(img => {
+        img.addEventListener('click', function() {
+            const clickedImageId = img.dataset.id;
+            if (clickedImageId === selectedImageId) {
+                selectedImageId = null; // Deselect if already selected
+            } else {
+                selectedImageId = clickedImageId; // Select the clicked image
+            }
+            updateImageSelection();
+        });
+    });
+
+    // Handle Save button click
+    document.getElementById('saveImageBtn').addEventListener('click', function() {
+        saveSelectedImageId(selectedImageId);
+    });
+
+
     addImageBtn.addEventListener("click", addImageBtnHandler);
 
     document.getElementById('imageUploadInput').addEventListener('change', function(event) {
@@ -467,6 +487,24 @@ function setModalButtons() {
         }
     });
 }
+
+function updateImageSelection() {
+    imageElements.forEach(img => {
+        if (img.dataset.id === selectedImageId) {
+            img.classList.add('selected'); // Add selected class to the chosen image
+        } else {
+            img.classList.remove('selected'); // Remove selected class from other images
+        }
+    });
+}
+
+function saveSelectedImage() {
+    // Implement logic to save selectedImageId where needed, e.g., in locationFormHandler()
+    // You can use selectedImageId directly in your form submission logic
+    console.log("Selected Image ID:", selectedImageId);
+    // Optionally, close the modal or perform other actions after saving
+}
+
 
 function addImageBtnHandler() {
     const file = imageUploadInput.files[0];
@@ -511,7 +549,7 @@ function displayImages() {
     const idsToDisplay = imageIds.slice(start, end);
 
     idsToDisplay.forEach(id => {
-        fetchImage(id);
+        fetchImage(id, id === selectedImageId); // Pass true if image is selected
     });
 }
 
@@ -520,12 +558,54 @@ function fetchImage(id) {
     img.src = `/api/images/${id}`;
     img.className = 'image-item';
     img.dataset.id = id;
+
     img.addEventListener('click', function() {
-        selectedImageId = id;
-        imagePickerContainer.style.display = 'none';
+        toggleImageSelection(id); // Toggle selection state using toggleImageSelection
     });
+
+    // Check if this image was previously selected
+    if (id === selectedImageId) {
+        img.classList.add('selected');
+    }
+
+    // Add the image to the container
     imageContainer.appendChild(img);
 }
+
+
+function saveSelectedImageId(imageId) {
+    selectedImageId = imageId; // Update selectedImageId
+    updateImageSelection(); // Update visual state of selected image
+
+    // Update profile image input in the form
+    document.getElementById('profileImage').value = imageId;
+
+    // Hide image picker container after selection
+    imagePickerContainer.style.display = 'none';
+}
+
+function toggleImageSelection(imageId) {
+    const img = document.querySelector(`.image-item[data-id="${imageId}"]`);
+    const isSelected = img.classList.contains('selected');
+
+    // Deselect all images first
+    document.querySelectorAll('.image-item').forEach(function(item) {
+        item.classList.remove('selected');
+    });
+
+    // Toggle selection on clicked image
+    if (!isSelected) {
+        img.classList.add('selected');
+        selectedImageId = imageId; // Update selectedImageId to the clicked imageId
+    } else {
+        selectedImageId = null; // Clear selectedImageId if image is deselected
+    }
+
+    // Update profile image input in the form (if needed)
+    document.getElementById('profileImage').value = selectedImageId;
+}
+
+
 
 function calculateShortestPath() {
     let promises = markers.map(({ marker, location }) => {
