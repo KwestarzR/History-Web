@@ -210,4 +210,43 @@ button:hover {
         width: 100%; /* Ensure full width on small screens */
         height: auto; /* Adjust height automatically */
     }
+
+    #map-info {
+        flex-direction: column; /* Stack elements vertically */
+        align-items: center; /* Center items horizontally */
+    }
+
+    #map-info table {
+        width: 100%; /* Ensure table takes full width */
+        height: auto; /* Adjust height automatically */
+    }
+
+    #map-info td {
+        display: block; /* Display table cells as block */
+        width: 100%; /* Ensure table cells take full width */
+        box-sizing: border-box; /* Include padding and border in width calculation */
+        text-align: left; /* Align text to the left */
+    }
+
+    #map-info .profile-image-container {
+        width: 100%; /* Ensure profile image container takes full width */
+        max-width: 100%; /* Limit maximum width */
+        height: auto; /* Adjust height automatically */
+        margin-top: 20px; /* Add margin at the top */
+    }
+
+    #map-info .label-column {
+        width: 100%; /* Label column takes full width */
+        margin-bottom: 5px; /* Add some space between rows */
+    }
+
+    #map-info .value-column {
+        width: 100%; /* Value column takes full width */
+        margin-bottom: 10px; /* Add more space between rows */
+    }
+
+    #shortDesc {
+        width: calc(100% - 20px); /* Adjust width, considering padding */
+        max-width: 100%; /* Limit maximum width */
+    }
 }
