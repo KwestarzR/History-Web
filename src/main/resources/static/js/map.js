@@ -381,10 +381,11 @@ function openSaveLocationModal() {
 }
 
 function fetchImageIds() {
-    $.getJSON('/api/images/ids', function (data) {
+    $.getJSON('/api/images/ids', function(data) {
         imageIds = data;
         currentPage = 0;
-        handlePagination();
+        handlePagination(); // Handle pagination first
+        displayImages(); // Then display images
     });
 }
 
@@ -462,14 +463,15 @@ function addImageBtnHandler() {
         })
         .then(data => {
             alert('Image uploaded successfully!');
-            // Update your UI or handle the uploaded image data as needed
-            console.log('Uploaded image:', data);
+            // Fetch the updated list of image IDs and refresh the image picker
+            fetchImageIds();
         })
         .catch(error => {
             console.error('Error uploading image:', error);
             alert('Error uploading image');
         });
 }
+
 
 function imageHandler() {
     displayImages();
