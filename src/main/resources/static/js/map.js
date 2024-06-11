@@ -2,8 +2,11 @@ let map;
 let saveMarker = null;
 let markers = [];
 let locationButton = null;
+let gpsButton = null;
 let profileImage = null;
 let locationSelector = null;
+
+
 let closeModalBtn = null;
 let locationModal = null;
 let profileImageSelection = null;
@@ -129,8 +132,10 @@ function initMap() {
         })
 
     locationButton = document.getElementById('locationButton');
+    gpsButton = document.getElementById('gpsButton');
     profileImage = document.getElementById('profileImage');
     locationSelector = document.getElementById('locationSelector');
+
     closeModalBtn = document.getElementById("closeModalBtn");
     locationModal = document.getElementById("locationModal");
     profileImageSelection = document.getElementById("profileImageSelection");
@@ -143,6 +148,7 @@ function initMap() {
     locationForm = document.getElementById("locationForm");
 
     map.addListener('click', mapClickerHandler);
+    gpsButton.addEventListener('click', useGPSLocation);
     locationForm.addEventListener("submit", locationFormHandler);
 
     document.getElementById('modeSwitch').addEventListener('change', modeSwitchHandler);
@@ -241,6 +247,26 @@ function setLocationSelectorToLocation(location) {
     // Update the text content and add the event listener
     locationSelector.textContent = "Wyświetl " + location.title;
     locationSelector.addEventListener('click', () => locationSelectorHandler(location.idUrl));
+}
+
+function useGPSLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                const latLng = {
+                    lat: position.coords.latitude,
+                    lng: position.coords.longitude
+                };
+                putSaveMarker(new google.maps.LatLng(latLng.lat, latLng.lng));
+            },
+            function(error) {
+                console.error('Error getting GPS coordinates:', error);
+                alert('Error getting GPS coordinates');
+            }
+        );
+    } else {
+        alert('Geolocation is not supported by this browser.');
+    }
 }
 
 
