@@ -444,12 +444,14 @@ function setModalButtons() {
     profileImageSelection.addEventListener("click", function() {
         imagePickerContainer.style.display = 'flex';
         imageHandler();
+        clearSelectedImages();
         ifMultipleImages = false;
     });
 
     imageGallerySelection.addEventListener("click", function() {
         imagePickerContainer.style.display = 'flex';
         imageHandler();
+        clearSelectedImages();
         ifMultipleImages = true;
     });
 
@@ -471,10 +473,19 @@ function setModalButtons() {
     imageElements.forEach(img => {
         img.addEventListener('click', function() {
             const clickedImageId = img.dataset.id;
-            if (clickedImageId === selectedImageId) {
-                selectedImageId = null; // Deselect if already selected
-            } else {
-                selectedImageId = clickedImageId; // Select the clicked image
+            if(!ifMultipleImages) {
+                if (clickedImageId === selectedImageId) {
+                    selectedImageId = null;
+                } else {
+                    selectedImageId = clickedImageId;
+                }
+            }
+            else {
+                if (selectedMultipleImageIds.includes(clickedImageId)) {
+                    removeSelectedImageFromGallery(clickedImageId);
+                } else {
+                    selectedMultipleImageIds.push(clickedImageId); // Select the clicked image
+                }
             }
             updateImageSelection();
         });
@@ -496,12 +507,27 @@ function setModalButtons() {
     });
 }
 
+function clearSelectedImages() {
+    document.querySelectorAll('.image-item').forEach(function(item) {
+        item.classList.remove('selected');
+    });
+}
+
 function updateImageSelection() {
     imageElements.forEach(img => {
-        if (img.dataset.id === selectedImageId) {
-            img.classList.add('selected'); // Add selected class to the chosen image
-        } else {
-            img.classList.remove('selected'); // Remove selected class from other images
+        if(!ifMultipleImages) {
+            if (img.dataset.id === selectedImageId) {
+                img.classList.add('selected');
+            } else {
+                img.classList.remove('selected');
+            }
+        }
+        else {
+            if ( selectedMultipleImageIds.includes(img.dataset.id)) {
+                img.classList.add('selected');
+            } else {
+                img.classList.remove('selected');
+            }
         }
     });
 }
@@ -565,7 +591,10 @@ function fetchImage(id) {
     });
 
     // Check if this image was previously selected
-    if (id === selectedImageId) {
+    if (ifMultipleImages == false && id === selectedImageId) {
+        img.classList.add('selected');
+    }
+    else if(ifMultipleImages == true && selectedMultipleImageIds.includes(id)) {
         img.classList.add('selected');
     }
 
@@ -574,12 +603,11 @@ function fetchImage(id) {
 }
 
 
-function saveSelectedImageId(imageId) {
-    updateImageSelection(); // Update visual state of selected image
+function saveSelectedImageId() {
+    updateImageSelection();
 
-    // Update profile image input in the form
 
-    // Hide image picker container after selection
+    clearSelectedImages();
     imagePickerContainer.style.display = 'none';
 }
 
@@ -588,9 +616,7 @@ function toggleImageSelection(imageId) {
     const isSelected = img.classList.contains('selected');
 
     if(!ifMultipleImages) {
-        document.querySelectorAll('.image-item').forEach(function(item) {
-            item.classList.remove('selected');
-        });
+        clearSelectedImages();
 
         // Toggle selection on clicked image
         if (!isSelected) {
@@ -605,13 +631,16 @@ function toggleImageSelection(imageId) {
             img.classList.add('selected');
             selectedMultipleImageIds.push(imageId);
         } else {
-            let index = selectedMultipleImageIds.indexOf(imageId);
-            if (index !== -1) {
-                selectedMultipleImageIds.splice(index, 1);
-            }
+            removeSelectedImageFromGallery(imageId);
         }
     }
+}
 
+function removeSelectedImageFromGallery(imageId) {
+    let index = selectedMultipleImageIds.indexOf(imageId);
+    if (index !== -1) {
+        selectedMultipleImageIds.splice(index, 1);
+    }
 }
 
 
