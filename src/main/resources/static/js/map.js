@@ -334,7 +334,7 @@ function locationFormHandler(event) {
     });
 
     formObject.profileImageId = selectedImageId;
-    formObject.imageGallery = selectedMultipleImageIds;
+    formObject.imageGallery = JSON.stringify(selectedMultipleImageIds).slice(1, -1);
 
     $.ajax({
         url: locationForm.action,
@@ -416,8 +416,10 @@ function fetchImageIds() {
 }
 
 function handlePagination() {
+    // Adjust pagination buttons state based on current page and image count
     prevPageBtn.disabled = currentPage === 0;
     nextPageBtn.disabled = (currentPage + 1) * imagesPerPage >= imageIds.length;
+
 }
 
 function transformInputToIdUrl(inputValue) {
@@ -515,15 +517,14 @@ function clearSelectedImages() {
 
 function updateImageSelection() {
     imageElements.forEach(img => {
-        if(!ifMultipleImages) {
+        if (!ifMultipleImages) {
             if (img.dataset.id === selectedImageId) {
                 img.classList.add('selected');
             } else {
                 img.classList.remove('selected');
             }
-        }
-        else {
-            if ( selectedMultipleImageIds.includes(img.dataset.id)) {
+        } else {
+            if (selectedMultipleImageIds.includes(img.dataset.id)) {
                 img.classList.add('selected');
             } else {
                 img.classList.remove('selected');
@@ -570,14 +571,18 @@ function imageHandler() {
 }
 
 function displayImages() {
-    imageContainer.innerHTML = '';
+    imageContainer.innerHTML = ''; // Clear existing content
+
     const start = currentPage * imagesPerPage;
     const end = Math.min(start + imagesPerPage, imageIds.length);
     const idsToDisplay = imageIds.slice(start, end);
 
     idsToDisplay.forEach(id => {
-        fetchImage(id, id === selectedImageId); // Pass true if image is selected
+        fetchImage(id); // Fetch and display each image
     });
+
+    // Update selection classes based on current selection state
+    updateImageSelection();
 }
 
 function fetchImage(id) {
@@ -591,16 +596,16 @@ function fetchImage(id) {
     });
 
     // Check if this image was previously selected
-    if (ifMultipleImages == false && id === selectedImageId) {
+    if (!ifMultipleImages && id === selectedImageId) {
         img.classList.add('selected');
-    }
-    else if(ifMultipleImages == true && selectedMultipleImageIds.includes(id)) {
+    } else if (ifMultipleImages && selectedMultipleImageIds.includes(id)) {
         img.classList.add('selected');
     }
 
     // Add the image to the container
     imageContainer.appendChild(img);
 }
+
 
 
 function saveSelectedImageId() {
@@ -621,9 +626,10 @@ function toggleImageSelection(imageId) {
         // Toggle selection on clicked image
         if (!isSelected) {
             img.classList.add('selected');
-            selectedImageId = imageId; // Update selectedImageId to the clicked imageId
+            selectedImageId = imageId;
         } else {
-            selectedImageId = null; // Clear selectedImageId if image is deselected
+            selectedImageId = null;
+            img.classList.remove('selected');
         }
     }
     else {
@@ -632,6 +638,7 @@ function toggleImageSelection(imageId) {
             selectedMultipleImageIds.push(imageId);
         } else {
             removeSelectedImageFromGallery(imageId);
+            img.classList.remove('selected');
         }
     }
 }
@@ -640,8 +647,10 @@ function removeSelectedImageFromGallery(imageId) {
     let index = selectedMultipleImageIds.indexOf(imageId);
     if (index !== -1) {
         selectedMultipleImageIds.splice(index, 1);
+        updateImageSelection(); // Update UI after deselecting
     }
 }
+
 
 
 
