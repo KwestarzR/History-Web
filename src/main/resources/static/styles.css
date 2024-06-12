@@ -157,11 +157,29 @@ button:hover {
     margin-bottom: 1rem;
 }
 
+.image-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.image-gallery img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+}
+
 .image-item {
     max-width: 100%;
     max-height: 150px;
     object-fit: cover;
 }
+
+
 
 .pagination-buttons {
     display: flex;

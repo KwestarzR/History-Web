@@ -98,6 +98,25 @@ function initMiniMap(locationData) {
     });
 
     fetchProfileImage(locationData.idUrl);
+
+    const imageGallery = document.getElementById('imageGallery');
+    const imageIds = locationData.imageGallery.split(',');
+
+    imageIds.forEach(id => {
+        fetchImageById(id.trim())
+            .then(imageUrl => {
+                const imgElement = document.createElement('img');
+                imgElement.src = imageUrl;
+                imgElement.alt = 'Image ' + id;
+                imgElement.classList.add('image-item');
+                imageGallery.appendChild(imgElement);
+            })
+            .catch(error => {
+                // Handle error fetching individual image
+                console.error('Error fetching image ' + id + ':', error);
+                // Optionally, display a placeholder or handle the error gracefully
+            });
+    });
 }
 
 function fetchProfileImage(idUrl) {
@@ -127,3 +146,24 @@ function fetchProfileImage(idUrl) {
             }
         });
 }
+
+function fetchImageById(id) {
+    return new Promise((resolve, reject) => {
+        fetch('/api/images/' + id)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Failed to fetch image ' + id);
+                }
+                return response.blob();
+            })
+            .then(imageBlob => {
+                const imageUrl = URL.createObjectURL(imageBlob);
+                resolve(imageUrl);
+            })
+            .catch(error => {
+                console.error('Error fetching image ' + id + ':', error);
+                reject(error);
+            });
+    });
+}
+
