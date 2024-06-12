@@ -554,17 +554,17 @@ function imageHandler() {
 }
 
 function displayImages() {
-    imageContainer.innerHTML = ''; // Clear existing content
+    imageContainer.innerHTML = '';
 
     const start = currentPage * imagesPerPage;
     const end = Math.min(start + imagesPerPage, imageIds.length);
     const idsToDisplay = imageIds.slice(start, end);
 
     idsToDisplay.forEach(id => {
-        fetchImage(id); // Fetch and display each image
+        fetchImage(id);
     });
 
-    // Update selection classes based on current selection state
+
     updateImageSelection();
 }
 
@@ -575,17 +575,17 @@ function fetchImage(id) {
     img.dataset.id = id;
 
     img.addEventListener('click', function() {
-        toggleImageSelection(id); // Toggle selection state using toggleImageSelection
+        toggleImageSelection(id);
     });
 
-    // Check if this image was previously selected
+
     if (!ifMultipleImages && id === selectedImageId) {
         img.classList.add('selected');
     } else if (ifMultipleImages && selectedMultipleImageIds.includes(id)) {
         img.classList.add('selected');
     }
 
-    // Add the image to the container
+
     imageContainer.appendChild(img);
 }
 
@@ -606,7 +606,6 @@ function toggleImageSelection(imageId) {
     if(!ifMultipleImages) {
         clearSelectedImages();
 
-        // Toggle selection on clicked image
         if (!isSelected) {
             img.classList.add('selected');
             selectedImageId = imageId;
@@ -630,7 +629,7 @@ function removeSelectedImageFromGallery(imageId) {
     let index = selectedMultipleImageIds.indexOf(imageId);
     if (index !== -1) {
         selectedMultipleImageIds.splice(index, 1);
-        updateImageSelection(); // Update UI after deselecting
+        updateImageSelection();
     }
 }
 
