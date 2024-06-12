@@ -286,12 +286,7 @@ function putSaveMarkerFromTextbox() {
     if (isNaN(lat) || isNaN(lng)) {
         console.log("Invalid coordinates");
     }
-    else {
-        putSaveMarker(new google.maps.LatLng(lat, lng));
-        if (markers.length > 0) {
-            calculateShortestPath();
-        }
-    }
+
 }
 
 function putSaveMarker(location) {
@@ -352,7 +347,6 @@ function locationFormHandler(event) {
                 idUrl: formObject.idUrl
             };
             putSingleMarkerOnMap(newLocation);
-            calculateShortestPath();
         },
         error: function(xhr, status, error) {
             console.error("Error submitting form:", error);
@@ -385,7 +379,7 @@ function validateForm() {
 
 function modeSwitchHandler() {
     if (document.getElementById('modeSwitch').value === 'enabled') {
-        locationButton.removeEventListener('click', setLocationButtonToNormal);
+        locationButton.removeEventListener('click', locationButtonNormalHandler);
         locationButton.textContent = "Dodaj Lokalizację";
         locationButton.addEventListener('click', openSaveLocationModal);
         clearAllPaths();
@@ -428,11 +422,13 @@ function transformInputToIdUrl(inputValue) {
 
 function setLocationButtonToNormal() {
     locationButton.textContent = "Prowadź mnie";
-    locationButton.addEventListener('click', function () {
-        if (markers.length > 0) {
-            calculateShortestPath();
-        }
-    });
+    locationButton.addEventListener('click', locationButtonNormalHandler);
+}
+
+function locationButtonNormalHandler() {
+    if (markers.length > 0) {
+        calculateShortestPath();
+    }
 }
 
 function setModalButtons() {
@@ -602,7 +598,7 @@ function toggleImageSelection(imageId) {
     }
 
     // Update profile image input in the form (if needed)
-    document.getElementById('profileImage').value = selectedImageId;
+    // document.getElementById('profileImage').value = selectedImageId;
 }
 
 
