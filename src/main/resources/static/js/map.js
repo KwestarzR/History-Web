@@ -133,7 +133,6 @@ function initMap() {
         })
         .catch(error => {
             console.error('Error fetching locations: ', error);
-            alert('Error fetching locations');
         })
 
     locationButton = document.getElementById('locationButton');
@@ -219,38 +218,29 @@ function fetchProfileImage(idUrl) {
         .catch(error => {
             if (error.message === 'Profile image not found'){
                 profileImage.setAttribute('src', '');
-                alert('Profile image not found');
+                console.error('Profile image not found');
             }
             else {
                 console.error('Error fetching profile image:', error);
-                alert('Error fetching profile image');
                 profileImage.setAttribute('src', '');
             }
         });
 }
 
 function setLocationSelectorToNormal() {
-    // Clone the locationSelector element
     const newLocationSelector = locationSelector.cloneNode(true);
-    // Replace the old locationSelector with the new one
     locationSelector.parentNode.replaceChild(newLocationSelector, locationSelector);
-    // Update the reference to locationSelector
     locationSelector = newLocationSelector;
 
-    // Update the text content and add the event listener
     locationSelector.textContent = "Wybierz lokalizację";
     locationSelector.addEventListener('click', () => alert("Najpierw wybierz lokalizację"));
 }
 
 function setLocationSelectorToLocation(location) {
-    // Clone the locationSelector element
     const newLocationSelector = locationSelector.cloneNode(true);
-    // Replace the old locationSelector with the new one
     locationSelector.parentNode.replaceChild(newLocationSelector, locationSelector);
-    // Update the reference to locationSelector
     locationSelector = newLocationSelector;
 
-    // Update the text content and add the event listener
     locationSelector.textContent = "Wyświetl " + location.title;
     locationSelector.addEventListener('click', () => locationSelectorHandler(location.idUrl));
 }
@@ -267,11 +257,11 @@ function useGPSLocation() {
             },
             function(error) {
                 console.error('Error getting GPS coordinates:', error);
-                alert('Error getting GPS coordinates');
+                alert('Błąd podczas pobierania pozycji GPS');
             }
         );
     } else {
-        alert('Geolocation is not supported by this browser.');
+        alert('GPS nie jest wspierany przez tą przeglądarkę');
     }
 }
 
@@ -333,6 +323,7 @@ function locationFormHandler(event) {
         formObject[key] = value;
     });
 
+    formObject.fullDescription = formObject.fullDescription.replace(/\n/g, '\\n');
     formObject.profileImageId = selectedImageId;
     formObject.imageGallery = JSON.stringify(selectedMultipleImageIds).slice(1, -1);
 
@@ -356,9 +347,9 @@ function locationFormHandler(event) {
         error: function(xhr, status, error) {
             console.error("Error submitting form:", error);
             if (xhr.status === 409) {
-                alert("URL already exists. Please use a different URL.");
+                alert("Ten adres URL już istnieje, proszę podać inny");
             } else {
-                alert("Failed to save data. Please try again.");
+                alert("Nie udało się zapisać lokalizacji");
             }
         }
     });
@@ -370,12 +361,12 @@ function validateForm() {
     let longitude = locationForm.querySelector('#longitude').value;
 
     if (!/^[a-z0-9_-]+$/.test(idUrl)) {
-        alert("URL must contain only lowercase letters, numbers, '-' and '_' characters.");
+        alert("URL powinno zawierać tylko małe litery, numery, '-' i '_'.");
         return false;
     }
 
     if (isNaN(latitude) || isNaN(longitude)) {
-        alert("Latitude and Longitude must be numeric values.");
+        alert("Szerokość i długość geograficzna muszą być liczbami");
         return false;
     }
 
@@ -410,13 +401,12 @@ function fetchImageIds() {
     $.getJSON('/api/images/ids', function(data) {
         imageIds = data;
         currentPage = 0;
-        handlePagination(); // Handle pagination first
-        displayImages(); // Then display images
+        handlePagination();
+        displayImages();
     });
 }
 
 function handlePagination() {
-    // Adjust pagination buttons state based on current page and image count
     prevPageBtn.disabled = currentPage === 0;
     nextPageBtn.disabled = (currentPage + 1) * imagesPerPage >= imageIds.length;
 
@@ -444,6 +434,7 @@ function setModalButtons() {
     });
 
     profileImageSelection.addEventListener("click", function() {
+        selectedImageId = null;
         imagePickerContainer.style.display = 'flex';
         imageHandler();
         clearSelectedImages();
@@ -451,6 +442,7 @@ function setModalButtons() {
     });
 
     imageGallerySelection.addEventListener("click", function() {
+        selectedMultipleImageIds = [];
         imagePickerContainer.style.display = 'flex';
         imageHandler();
         clearSelectedImages();
@@ -493,20 +485,12 @@ function setModalButtons() {
         });
     });
 
-    // Handle Save button click
     document.getElementById('saveImageBtn').addEventListener('click', function() {
         saveSelectedImageId();
     });
 
 
     addImageBtn.addEventListener("click", addImageBtnHandler);
-
-    document.getElementById('imageUploadInput').addEventListener('change', function(event) {
-        const file = event.target.files[0];
-        if (file) {
-            uploadImage(file);
-        }
-    });
 }
 
 function clearSelectedImages() {
@@ -537,7 +521,7 @@ function updateImageSelection() {
 function addImageBtnHandler() {
     const file = imageUploadInput.files[0];
     if (!file) {
-        alert('Please select an image to upload.');
+        alert('Proszę wybrać obraz');
         return;
     }
     const formData = new FormData();
@@ -554,13 +538,12 @@ function addImageBtnHandler() {
             return response.json();
         })
         .then(data => {
-            alert('Image uploaded successfully!');
-            // Fetch the updated list of image IDs and refresh the image picker
+            alert('Zapisano obraz');
             fetchImageIds();
         })
         .catch(error => {
             console.error('Error uploading image:', error);
-            alert('Error uploading image');
+            alert('Podczas zapisywania obrazu wystąpił błąd');
         });
 }
 

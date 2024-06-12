@@ -112,9 +112,7 @@ function initMiniMap(locationData) {
                 imageGallery.appendChild(imgElement);
             })
             .catch(error => {
-                // Handle error fetching individual image
                 console.error('Error fetching image ' + id + ':', error);
-                // Optionally, display a placeholder or handle the error gracefully
             });
     });
 }

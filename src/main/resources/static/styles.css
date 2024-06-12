@@ -128,16 +128,16 @@ button:hover {
 }
 
 .modal-body-content {
-    display: flex; /* Enable flexbox for the content container */
-    flex-direction: row; /* Ensure content is side by side */
-    justify-content: space-between; /* Add space between form and image picker */
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
 }
 
 .modal-form {
     flex: 1;
     padding: 1rem;
     box-sizing: border-box;
-    border-right: 1px solid #444444; /* Add a border for separation */
+    border-right: 1px solid #444444;
 }
 
 .modal-image-picker {
@@ -188,33 +188,33 @@ button:hover {
 }
 
 .locationProfileImageContainer {
-    width: 600px; /* Adjust width as needed */
-    height: 400px; /* Adjust height as needed */
-    position: relative; /* Needed to position the image absolutely */
-    margin-left: auto; /* Align the container to the right */
+    width: 600px;
+    height: 400px;
+    position: relative;
+    margin-left: auto;
 }
 
 .locationProfileImageContainer img {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* Ensures the image covers the container without stretching */
-    border-radius: 8px; /* Optional: add rounded corners */
+    object-fit: cover;
+    border-radius: 8px;
 }
 
 .location-container {
     display: flex;
-    justify-content: space-between; /* Ensure space between the elements */
-    align-items: center; /* Center the content vertically */
-    gap: 20px; /* Add space between map and image */
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
 }
 
 #miniMap {
-    width: 600px; /* Adjust width as needed */
-    height: 400px; /* Adjust height as needed */
+    width: 600px;
+    height: 400px;
 }
 
 .image-item.selected {
-    border: 2px solid blue; /* Example of a border indicating selection */
+    border: 2px solid blue;
 }
 
 @media only screen and (max-width: 768px) {
@@ -224,51 +224,51 @@ button:hover {
     }
 
     .location-container {
-        flex-direction: column; /* Stack elements vertically on smaller screens */
+        flex-direction: column;
     }
 
     #miniMap, .locationProfileImageContainer {
-        margin: 10px 0; /* Add margin between stacked elements */
-        width: 100%; /* Ensure full width on small screens */
-        height: auto; /* Adjust height automatically */
+        margin: 10px 0;
+        width: 100%;
+        height: auto;
     }
 
     #map-info {
-        flex-direction: column; /* Stack elements vertically */
-        align-items: center; /* Center items horizontally */
+        flex-direction: column;
+        align-items: center;
     }
 
     #map-info table {
-        width: 100%; /* Ensure table takes full width */
-        height: auto; /* Adjust height automatically */
+        width: 100%;
+        height: auto;
     }
 
     #map-info td {
-        display: block; /* Display table cells as block */
-        width: 100%; /* Ensure table cells take full width */
-        box-sizing: border-box; /* Include padding and border in width calculation */
-        text-align: left; /* Align text to the left */
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        text-align: left;
     }
 
     #map-info .profile-image-container {
-        width: 100%; /* Ensure profile image container takes full width */
-        max-width: 100%; /* Limit maximum width */
-        height: auto; /* Adjust height automatically */
-        margin-top: 20px; /* Add margin at the top */
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        margin-top: 20px;
     }
 
     #map-info .label-column {
-        width: 100%; /* Label column takes full width */
-        margin-bottom: 5px; /* Add some space between rows */
+        width: 100%;
+        margin-bottom: 5px;
     }
 
     #map-info .value-column {
-        width: 100%; /* Value column takes full width */
-        margin-bottom: 10px; /* Add more space between rows */
+        width: 100%;
+        margin-bottom: 10px;
     }
 
     #shortDesc {
-        width: calc(100% - 20px); /* Adjust width, considering padding */
-        max-width: 100%; /* Limit maximum width */
+        width: calc(100% - 20px);
+        max-width: 100%;
     }
 }
