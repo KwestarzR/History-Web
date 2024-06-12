@@ -10,6 +10,7 @@ let locationSelector = null;
 let closeModalBtn = null;
 let locationModal = null;
 let profileImageSelection = null;
+let imageGallerySelection = null;
 let imagePickerContainer = null;
 let imageContainer = null;
 let prevPageBtn = null;
@@ -21,7 +22,10 @@ let locationForm = null;
 let imageIds = [];
 let currentPage = 0;
 const imagesPerPage = 2;
+
 let selectedImageId = null;
+let selectedMultipleImageIds = [];
+let ifMultipleImages = false;
 let imageElements = [];
 
 let directionsService;
@@ -140,6 +144,7 @@ function initMap() {
     closeModalBtn = document.getElementById("closeModalBtn");
     locationModal = document.getElementById("locationModal");
     profileImageSelection = document.getElementById("profileImageSelection");
+    imageGallerySelection = document.getElementById("imageGallerySelection");
     imagePickerContainer = document.getElementById("imagePickerContainer");
     imageContainer = document.getElementById("imageContainer");
     prevPageBtn = document.getElementById("prevPageBtn");
@@ -329,7 +334,7 @@ function locationFormHandler(event) {
     });
 
     formObject.profileImageId = selectedImageId;
-    formObject.imageGallery = null;
+    formObject.imageGallery = selectedMultipleImageIds;
 
     $.ajax({
         url: locationForm.action,
@@ -439,6 +444,13 @@ function setModalButtons() {
     profileImageSelection.addEventListener("click", function() {
         imagePickerContainer.style.display = 'flex';
         imageHandler();
+        ifMultipleImages = false;
+    });
+
+    imageGallerySelection.addEventListener("click", function() {
+        imagePickerContainer.style.display = 'flex';
+        imageHandler();
+        ifMultipleImages = true;
     });
 
     prevPageBtn.addEventListener("click", function() {
@@ -470,7 +482,7 @@ function setModalButtons() {
 
     // Handle Save button click
     document.getElementById('saveImageBtn').addEventListener('click', function() {
-        saveSelectedImageId(selectedImageId);
+        saveSelectedImageId();
     });
 
 
@@ -492,13 +504,6 @@ function updateImageSelection() {
             img.classList.remove('selected'); // Remove selected class from other images
         }
     });
-}
-
-function saveSelectedImage() {
-    // Implement logic to save selectedImageId where needed, e.g., in locationFormHandler()
-    // You can use selectedImageId directly in your form submission logic
-    console.log("Selected Image ID:", selectedImageId);
-    // Optionally, close the modal or perform other actions after saving
 }
 
 
@@ -570,11 +575,9 @@ function fetchImage(id) {
 
 
 function saveSelectedImageId(imageId) {
-    selectedImageId = imageId; // Update selectedImageId
     updateImageSelection(); // Update visual state of selected image
 
     // Update profile image input in the form
-    document.getElementById('profileImage').value = imageId;
 
     // Hide image picker container after selection
     imagePickerContainer.style.display = 'none';
@@ -584,21 +587,31 @@ function toggleImageSelection(imageId) {
     const img = document.querySelector(`.image-item[data-id="${imageId}"]`);
     const isSelected = img.classList.contains('selected');
 
-    // Deselect all images first
-    document.querySelectorAll('.image-item').forEach(function(item) {
-        item.classList.remove('selected');
-    });
+    if(!ifMultipleImages) {
+        document.querySelectorAll('.image-item').forEach(function(item) {
+            item.classList.remove('selected');
+        });
 
-    // Toggle selection on clicked image
-    if (!isSelected) {
-        img.classList.add('selected');
-        selectedImageId = imageId; // Update selectedImageId to the clicked imageId
-    } else {
-        selectedImageId = null; // Clear selectedImageId if image is deselected
+        // Toggle selection on clicked image
+        if (!isSelected) {
+            img.classList.add('selected');
+            selectedImageId = imageId; // Update selectedImageId to the clicked imageId
+        } else {
+            selectedImageId = null; // Clear selectedImageId if image is deselected
+        }
+    }
+    else {
+        if (!isSelected) {
+            img.classList.add('selected');
+            selectedMultipleImageIds.push(imageId);
+        } else {
+            let index = selectedMultipleImageIds.indexOf(imageId);
+            if (index !== -1) {
+                selectedMultipleImageIds.splice(index, 1);
+            }
+        }
     }
 
-    // Update profile image input in the form (if needed)
-    // document.getElementById('profileImage').value = selectedImageId;
 }
 
 
